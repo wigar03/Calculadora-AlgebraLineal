@@ -160,6 +160,9 @@ Sugerencia de un alumno (ejercicios 55-59): con «Usar resultado como A» (INC-0
 varios cálculos separados. Aprobado: matriz C además de A y B y un campo «Expresión» que evalúa combinaciones con
 escalares de A, B y C (p. ej. A+B+C, 2A+B, A−3B, 1/2A−C) con procedimiento completo y resultado exacto en una sola
 respuesta, exportable. Sin producto de matrices en la expresión (opcional, no confirmado). Lo existente se conserva.
+Implementado en `wigar03/orca/expresiones-matrices`, pendiente de revisión independiente del integrador.
+Las doce referencias de VI-55…VI-59 pasan por la API nueva; golden intacto y procedimiento exportable.
+Evidencia y limitaciones locales: [validación de INC-038](validacion/expresiones-inc038.md). No se publica release.
 
 ### INC-037 · 2026-11-30 · UX · APROBADA POR EL PROPIETARIO (opción B y complemento)
 Sugerencia de un estudiante: ver la gráfica antes de elegir los valores iniciales y poder justificar ante el profesor

@@ -6,6 +6,13 @@ Tolerancias: lineales y matrices, igualdad exacta de fracciones; raíces, |x −
 Estados: **VALIDADO** (motor + vía de la página + revisión del integrador), **MOTOR OK** (la API coincide, pero falta
 la validación completa por la vía del usuario o del procedimiento), **FALLA**, **INCOMPLETO** (fuente).
 
+## 2026-11-30 — Expresiones VI-55…VI-59 (INC-038, pendiente de revisión independiente)
+Las doce expresiones del banco final coinciden exactamente con las referencias SymPy por la ruta nueva
+`/api/matrices/expresion`, incluyendo A+B+C, escalares y restas. La prueba de la vista recorre VI-56 con A, B y C,
+comprueba pasos, resultado, LaTeX/CSV y reutilización como A; comprobación visual en escritorio/390 px claro/oscuro
+y PDF del navegador. [Evidencia de INC-038](validacion/expresiones-inc038.md).
+No se cambia el estado de los ejercicios; falta la revisión independiente del integrador de esta rama.
+
 ## 2026-11-30 — Regresión de INC-037 (pendiente de revisión independiente)
 La batería de validación existente y el golden pasan sin modificaciones. III-1 se recorrió mediante gráfica,
 candidato y resolución en escritorio/390 px claro/oscuro: `2.7065281867980957`, frente a la referencia

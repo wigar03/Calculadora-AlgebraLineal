@@ -1,6 +1,6 @@
 # Estado operativo de Orca
 
-Última actualización: 2026-11-30; v1.3.0 sigue publicada, INC-037 pendiente de revisión en su rama.
+Última actualización: 2026-11-30; v1.3.0 sigue publicada, INC-037 e INC-038 pendientes de revisión en sus ramas.
 
 ## Resumen para el propietario
 - **Versión estable publicada:** v1.3.0 (`latest`), con setup, portable y `SHA256SUMS.txt` verificados tras la CI y
@@ -34,6 +34,12 @@
 - 565 pruebas Python OK (4 omisiones externas), 148 Node en 24 archivos OK, Markdown sin problemas; golden intacto.
 - Ejercicio III-1 recorrido en escritorio y 390 px, claro/oscuro, con error menor que `1e-6`; cuatro PDF reales.
 - Evidencia y commits: [validación de INC-037](validacion/biseccion-inc037.md). Falta revisión del integrador.
+
+## 2026-11-30 — Expresiones con matrices (INC-038, pendiente de integrar)
+- Rama `wigar03/orca/expresiones-matrices`, base `b15106c`: C y expresión en la vista 03, motor exacto,
+  ruta nueva y procedimiento completo exportable. Las doce expresiones de VI-55…VI-59 coinciden con SymPy por HTTP.
+- Golden intacto; prueba de la vista y exportaciones, navegador en escritorio/390 px claro/oscuro y PDF real.
+- Evidencia y límites: [validación de INC-038](validacion/expresiones-inc038.md). Falta revisión del integrador.
 
 ## Agentes (Run `run_e96b75f55a83`)
 | Agente | Cuenta / modelo | Área |

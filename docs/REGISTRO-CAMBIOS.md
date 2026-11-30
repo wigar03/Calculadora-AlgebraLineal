@@ -3,6 +3,12 @@
 Registro cronológico de modificaciones, motivo, archivos y commits. Las versiones publicadas están en
 `CHANGELOG.md` y `docs/RELEASES.md`.
 
+## 2026-11-30 — INC-038 (rama pendiente de revisión)
+`28e146c`…`1ce4e98`: analizador cerrado de combinaciones lineales, productos y sumas/restas con `Fraction`,
+API nueva, C y expresión en la vista 03 con procedimiento y exportación comunes. Doce referencias independientes
+por HTTP, errores y límites, vista con datos reales y doce procedimientos añadidos a los corpus exportables.
+Golden intacto; escritorio/390 px claro/oscuro y PDF real. [Evidencia de INC-038](validacion/expresiones-inc038.md).
+
 ## 2026-11-30 — INC-037 (rama pendiente de revisión)
 `6d8a1ea`…`f77b5c0`: Bisección con gráfica previa y candidatos, cuatro pasos con estilos existentes, cancelación
 de solicitudes obsoletas y justificación inicial de Bisección/Regla falsa/Newton/Secante en procedimiento y LaTeX/PDF.
