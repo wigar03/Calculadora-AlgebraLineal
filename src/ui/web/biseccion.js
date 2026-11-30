@@ -628,6 +628,74 @@
     const boton = document.getElementById("bis-submit");
     const preview = document.getElementById("bis-preview-math");
     const previewEstado = document.getElementById("bis-preview-status");
+    const graficarBoton = document.getElementById("bis-graficar");
+    const graphA = document.getElementById("bis-graph-a"), graphB = document.getElementById("bis-graph-b");
+    const graphEstado = document.getElementById("bis-graph-status"), candidatos = document.getElementById("bis-candidates");
+    const candidatosAyuda = document.getElementById("bis-candidates-help");
+    let graficaPrevia = null, graphControl = null, graphVersion = 0;
+    function activarPaso(numero) {
+      document.querySelectorAll("[data-bis-step]").forEach(n => {
+        const paso = Number(n.dataset.bisStep);
+        n.classList.toggle("is-done", paso < numero);
+        if (paso === numero) n.setAttribute("aria-current", "step");
+        else n.removeAttribute("aria-current");
+        n.querySelector("button").disabled = paso > 1 && !graficaPrevia;
+      });
+    }
+    document.querySelectorAll("[data-bis-goto]").forEach(n => n.addEventListener("click", () => {
+      const tarjeta = document.getElementById(n.dataset.bisGoto);
+      tarjeta.scrollIntoView({behavior:"smooth", block:"start"});
+      tarjeta.querySelector("input, select, button")?.focus({preventScroll:true});
+    }));
+    async function graficar() {
+      if ([form.elements.funcion, graphA, graphB].some(n => n.reportValidity?.() === false)) return;
+      limpiarResultado("Grafique y elija un intervalo para resolver.");
+      graphControl?.abort(); graphControl = new AbortController();
+      const turno = ++graphVersion;
+      graficarBoton.disabled = true; graphEstado.textContent = "Graficando…";
+      try {
+        const cuerpo = {funcion:form.elements.funcion.value, a:graphA.value, b:graphB.value};
+        const respuestas = await Promise.all(["/api/biseccion/muestrear", "/api/regla-falsa/analizar"].map(async url => {
+          const r = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(cuerpo), signal:graphControl.signal});
+          const d = await r.json();
+          if (!r.ok || d.error) throw Error(d.error || "No se pudo graficar la función.");
+          return d;
+        }));
+        if (turno !== graphVersion) return;
+        const [muestra, analisis] = respuestas;
+        const intervalo = [muestra.grafica[0].x, muestra.grafica.at(-1).x];
+        graficaPrevia = {funcion:cuerpo.funcion, intervalo_inicial:intervalo, intervalo_final:intervalo,
+          grafica:muestra.grafica, raiz:null, f_raiz:null};
+        dibujarGrafica(grafica, graficaPrevia);
+        candidatos.replaceChildren();
+        for (const c of analisis.intervalos) {
+          const elegir = crearMixto("button", `$[${numeroLatex(c.xl, true)},\\;${numeroLatex(c.xu, true)}]$`, "rf-candidate");
+          elegir.type = "button";
+          elegir.append(crearMixto("small", `$f(a)=${numeroLatex(c.f_xl, true)},\\;f(b)=${numeroLatex(c.f_xu, true)}$`));
+          elegir.addEventListener("click", () => {
+            form.elements.a.value = String(c.xl); form.elements.b.value = String(c.xu);
+            revisionConsejo++; consejo.replaceChildren();
+            limpiarResultado("Intervalo elegido. Revise los parámetros y resuelva.", true);
+            activarPaso(3); form.elements.a.focus();
+          });
+          candidatos.append(elegir);
+        }
+        candidatosAyuda.textContent = analisis.intervalos.length
+          ? "Elija un candidato o escriba a y b. La continuidad del intervalo elegido se valida al resolver."
+          : "No se detectaron intervalos con cambio de signo. Amplíe el rango o escriba los extremos a mano; una raíz en un extremo también es admisible.";
+        for (const n of [2,3,4]) document.getElementById(`bis-card-${n}`).hidden = false;
+        activarPaso(2); graphEstado.className = "badge badge-success"; graphEstado.textContent = "Gráfica disponible";
+      } catch (error) {
+        if (turno !== graphVersion || error.name === "AbortError") return;
+        graphEstado.className = "badge badge-error"; graphEstado.textContent = error.message;
+        estado.className = "badge badge-error"; estado.textContent = "Revise los datos";
+        resultado.replaceChildren(crear("p", error.message, "bis-message bis-error"));
+      } finally {
+        if (turno === graphVersion) { graficarBoton.disabled = false; graphControl = null; }
+      }
+    }
+    graficarBoton.addEventListener("click", graficar);
     const recomendar = document.getElementById("bis-recommend"), consejo = document.getElementById("bis-recommendation");
     let revisionConsejo = 0;
     form.addEventListener("input", () => { revisionConsejo++; consejo.replaceChildren(); });
