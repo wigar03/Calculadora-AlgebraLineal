@@ -31,6 +31,35 @@ function pagina() {
   return { el, contexto, renderizados };
 }
 
+test('Inversa muestra el determinante exacto y su justificación antes del resultado', async () => {
+  const casos = [
+    { n: 1, det: '2/3', inversa: [['3/2']], tex: '\\frac{2}{3}' },
+    { n: 2, det: '-1/6', inversa: [['0', '3'], ['2', '0']], tex: '-\\frac{1}{6}' },
+    { n: 3, det: '0', inversa: null, tex: '0' },
+    { n: 4, det: '-146', inversa: JSON.parse(readFileSync(require.resolve('./validacion/referencias.json'), 'utf8')).matrices['II-1'].inversa, tex: '-146' }
+  ];
+  for (const metodo of ['gauss', 'gauss_jordan']) for (const caso of casos) {
+    const { el, contexto: c, renderizados } = pagina();
+    c.metodo = metodo;
+    const conclusion = caso.inversa ? 'por tanto A es invertible' : 'por tanto A no tiene inversa';
+    c.respuesta = { orden_n: caso.n, es_invertible: !!caso.inversa, matriz_inversa: caso.inversa,
+      determinante: caso.det, determinante_2x2: null,
+      justificacion_determinante: `det(A) = ${caso.det}${caso.inversa ? ' ≠ 0' : ''}, ${conclusion}` };
+    await c.calcularInversaUI();
+    const html = el('inv-result-content').innerHTML;
+    assert.ok(html.indexOf('inv-determinante') >= 0, 'Falta el determinante en el resultado');
+    assert.ok(html.indexOf('inv-determinante') < html.indexOf('inv-latex-target'));
+    const texto = el('inv-determinante').innerText;
+    assert.ok(texto.includes(conclusion));
+    assert.ok(texto.includes(`\\det(A) = ${caso.tex}`));
+    assert.equal(texto.includes('\\neq 0'), !!caso.inversa);
+    for (const m of texto.matchAll(/\$([^$]+)\$/g)) {
+      assert.ok(katex.renderToString(m[1], { throwOnError: true, strict: 'error' }).includes('katex'));
+    }
+    assert.ok(renderizados.indexOf(texto) < renderizados.findIndex(t => t.startsWith('A^{-1}') || t.startsWith('\\nexists')));
+  }
+});
+
 test('INC-034 C-27: 01–06 avisan de ceros asumidos y limpian el aviso con cada acción', async () => {
   const casos = [
     ['vec', 'calcularOperacionVector', 'cargarEjemploVector', 'limpiarModuloVectores', ['vec-u-1', 'vec-v-0'], ['u[2]', 'v[1]']],

@@ -1386,6 +1386,7 @@ async function calcularInversaUI() {
 
     let htmlContenido = `
       <div class="latex-equation-card">
+        <div id="inv-determinante" class="result-explanation"></div>
         <div class="latex-header" data-math>${data.es_invertible ? "Matriz Inversa Calculada $A^{-1}$ (No Singular):" : "Dictamen de Matriz Singular (No Invertible):"}</div>
         <div id="inv-latex-target" class="latex-display-box"></div>
     `;
@@ -1411,6 +1412,11 @@ async function calcularInversaUI() {
     resultBox.innerHTML = htmlContenido;
 
     // Render KaTeX principal
+    if (data.determinante !== undefined && data.justificacion_determinante) {
+      const detLatex = `\\det(A) = ${formatLatexFrac(data.determinante)}${data.es_invertible ? " \\neq 0" : ""}`;
+      const justificacion = data.justificacion_determinante.replace(/^[^,]+/, () => `$${detLatex}$`);
+      renderMixedLatex(document.getElementById("inv-determinante"), justificacion);
+    }
     renderLatexElement(document.getElementById("inv-latex-target"), latexPrincipal);
     renderizarEtiquetasMatematicas(resultBox);
 
