@@ -155,6 +155,12 @@ La CI de Linux falló una vez con `BrokenPipe`: ante un cuerpo mayor de 256 KB e
 leerlo, y el cliente que aún enviaba recibía un cierre abrupto en lugar del mensaje del límite (reproducido también
 en Windows). Ahora se lee y descarta hasta 4 MiB antes de responder; prueba `tests/test_cuerpo_excesivo.py`.
 
+### INC-038 · 2026-11-30 · UX · APROBADA POR EL PROPIETARIO (expresiones con matrices)
+Sugerencia de un alumno (ejercicios 55-59): con «Usar resultado como A» (INC-032) las expresiones se resuelven en
+varios cálculos separados. Aprobado: matriz C además de A y B y un campo «Expresión» que evalúa combinaciones con
+escalares de A, B y C (p. ej. A+B+C, 2A+B, A−3B, 1/2A−C) con procedimiento completo y resultado exacto en una sola
+respuesta, exportable. Sin producto de matrices en la expresión (opcional, no confirmado). Lo existente se conserva.
+
 ### INC-037 · 2026-11-30 · UX · APROBADA POR EL PROPIETARIO (opción B y complemento)
 Sugerencia de un estudiante: ver la gráfica antes de elegir los valores iniciales y poder justificar ante el profesor
 de dónde salen. Regla falsa, Newton-Raphson y Secante ya grafican antes; Bisección solo graficaba tras resolver.
