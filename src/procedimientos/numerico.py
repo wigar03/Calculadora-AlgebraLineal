@@ -73,6 +73,60 @@ def _condicion(res):
              "latex": r"\text{" + nombres[res.get("condicion", "real")] + "}"}]
 
 
+def _justificacion(res, metodo):
+    """Usa evaluaciones originales, sin redondear ni reevaluar la expresión."""
+    titulo = "Justificación de los datos iniciales"
+    inicial = res.get("datos_iniciales", {})
+    p = next(iter(res.get("pasos", ())), {})
+    if metodo == "newton":
+        fx, df = p.get("fx"), p.get("dfx")
+        tex = [f"f(x_0) = f({_num(res['x0'])}) = {_num(fx)}",
+               f"f'(x_0) = {_num(df)}"]
+        if fx == 0:
+            texto = "El valor inicial ya es una raíz; no hace falta iterar."
+        elif df is None:
+            texto = "La derivada no está definida en el punto inicial; no se justifica la tangente."
+        elif df == 0:
+            texto = "La derivada inicial es nula; no se puede dividir entre ella."
+        elif abs(df) < 1e-6:
+            texto = "La derivada inicial es casi nula; puede producir pasos excesivos. Revise el punto."
+        else:
+            texto = "La derivada inicial es distinta de cero: se puede calcular la tangente. La convergencia no está garantizada."
+        if df is not None and df != 0:
+            tex.append(r"f'(x_0) \ne 0")
+        return [paso(titulo, texto, latex=tex)]
+    cerrado = metodo != "secante"
+    a, b = res["intervalo_inicial" if cerrado else "iniciales"]
+    fa = inicial.get("fa", p.get("f_xl" if metodo == "regla_falsa" else "fa"))
+    fb = inicial.get("fb", p.get("f_xu" if metodo == "regla_falsa" else "fb"))
+    u, v = ("a", "b") if cerrado else ("x_0", "x_1")
+    def evaluacion(simbolo, x, fx):
+        signo = "" if fx is None else (" < 0" if fx < 0 else " > 0" if fx > 0 else " = 0")
+        return f"f({simbolo}) = f({_num(x)}) = {_num(fx)}{signo}"
+    tex = [evaluacion(u, a, fa), evaluacion(v, b, fb)]
+    if fa is None or fb is None:
+        texto = "La respuesta no conserva ambas evaluaciones iniciales; no se puede justificar la elección con estos datos."
+    elif cerrado:
+        if fa == 0 or fb == 0:
+            texto = "Un extremo ya es una raíz. No se necesita cambio de signo ni iteraciones."
+        elif (fa < 0) != (fb < 0):
+            if inicial.get("continua"):
+                texto = "La función es continua en el intervalo (continuidad validada) y los extremos tienen signos opuestos: existe al menos una raíz en [a,b]."
+                tex.append(r"f(a)\cdot f(b) < 0 \;\Rightarrow\; \exists r\in[a,b]: f(r)=0")
+            else:
+                texto = "Hay cambio de signo; falta la validación de continuidad en estos datos para garantizar una raíz."
+        else:
+            texto = "No hay cambio de signo; estos datos no garantizan una raíz en el intervalo."
+    elif fa == 0 or fb == 0:
+        texto = "Uno de los puntos iniciales ya es una raíz; no se requieren iteraciones."
+    elif fa == fb:
+        texto = "Las evaluaciones iniciales son iguales; el denominador de la secante es cero. Elija otros puntos."
+    else:
+        texto = "Los puntos son distintos y sus evaluaciones difieren: se puede trazar la primera secante. La convergencia no está garantizada."
+        tex.append(r"f(x_1)-f(x_0) \ne 0")
+    return [paso(titulo, texto, latex=tex)]
+
+
 @registrar("/api/biseccion/resolver")
 def adaptar_biseccion(res, _cuerpo):
     a0, b0 = res["intervalo_inicial"]
@@ -92,7 +146,7 @@ def adaptar_biseccion(res, _cuerpo):
         entrada=[{"etiqueta": "f(x)", "latex": res.get("funcion_latex") or str(res.get("funcion", ""))},
                  {"etiqueta": "[a, b]", "latex": f"[{_num(a0)},\\; {_num(b0)}]"},
                  {"etiqueta": r"\varepsilon", "latex": f"{_num(tol)}{suf}"}] + _condicion(res),
-        pasos=[paso("Fórmula y criterio de parada", MOTIVOS_BISECCION.get(res["motivo"], res["motivo"]),
+        pasos=_justificacion(res, "biseccion") + [paso("Fórmula y criterio de parada", MOTIVOS_BISECCION.get(res["motivo"], res["motivo"]),
                     latex=[r"c = \frac{a + b}{2}"],
                     detalles=[f"Criterio: {crit}. Tolerancia: ${_num(tol)}{suf}$."])] + _convergencia(res),
         resultado=[{"etiqueta": "c", "latex": _num(res["raiz"])},
@@ -181,7 +235,7 @@ def adaptar_regla_falsa(res, _cuerpo):
         entrada=[{"etiqueta": "f(x)", "latex": res.get("funcion_latex") or str(res.get("funcion", ""))},
                  {"etiqueta": "[x_l, x_u]", "latex": f"[{_num(xl0)},\\; {_num(xu0)}]"},
                  {"etiqueta": r"\varepsilon_s", "latex": f"{_num(res['tolerancia'])}\\,\\%"}] + _condicion(res),
-        pasos=[paso("Fórmula de la regla falsa", MOTIVOS_RF.get(res["motivo"], res["motivo"]),
+        pasos=_justificacion(res, "regla_falsa") + [paso("Fórmula de la regla falsa", MOTIVOS_RF.get(res["motivo"], res["motivo"]),
                     latex=[r"x_r = x_u - \frac{f(x_u)(x_l - x_u)}{f(x_l) - f(x_u)}"])] + _convergencia(res),
         resultado=[{"etiqueta": "x_r", "latex": _num(res["raiz"])},
                    {"etiqueta": "|f(x_r)|", "latex": _num(res["residuo"])},
@@ -228,7 +282,7 @@ def adaptar_newton(res, _cuerpo):
         entrada=[{"etiqueta": "f(x)", "latex": fl}, {"etiqueta": "f'(x)", "latex": dl},
                  {"etiqueta": "x_0", "latex": _num(res["x0"])},
                  {"etiqueta": r"\varepsilon", "latex": _num(res["tolerancia"])}] + _condicion(res),
-        pasos=pasos_out + _convergencia(res),
+        pasos=_justificacion(res, "newton") + pasos_out + _convergencia(res),
         resultado=[{"etiqueta": "x_n", "latex": _num(res["raiz"])},
                    {"etiqueta": "|f(x_n)|", "latex": _num(res["residuo"])},
                    {"etiqueta": "E_a", "latex": _num(res["error_absoluto"])},
@@ -262,7 +316,7 @@ def adaptar_secante(res, _cuerpo):
         entrada=[{"etiqueta": "f(x)", "latex": res.get("funcion_latex") or str(res.get("funcion", ""))},
                  {"etiqueta": "x_0", "latex": _num(x0)}, {"etiqueta": "x_1", "latex": _num(x1)},
                  {"etiqueta": r"\varepsilon", "latex": _num(res["tolerancia"])}] + _condicion(res),
-        pasos=pasos_out + _convergencia(res),
+        pasos=_justificacion(res, "secante") + pasos_out + _convergencia(res),
         resultado=[{"etiqueta": "x_n", "latex": _num(res["raiz"])},
                    {"etiqueta": "|f(x_n)|", "latex": _num(res["residuo"])},
                    {"etiqueta": "E_a", "latex": _num(res["error_absoluto"])},
