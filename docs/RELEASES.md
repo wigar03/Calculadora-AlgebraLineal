@@ -14,6 +14,7 @@
 | v1.2.0 | 2026-11-27 | **release estable publicada** (CI 46068086321 en verde) | propuestas de UX C-22…C-28 aprobadas (INC-034) |
 | v1.3.0 | 2026-11-27 | **release estable publicada** (CI 46071870459 en verde) | gráficas en R² y zoom de Newton (INC-035) |
 | v1.4.0 | 2026-11-30 | **release estable publicada** (CI 46530111571 en verde) | Inversa con determinante (INC-036) |
+| v1.5.0 | 2026-11-30 | release estable (pendiente de CI del tag) | Bisección por pasos y justificación de datos iniciales (INC-037) |
 
 ## v1.0.0-rc.2 — por qué y por qué con este número
 - **Motivo:** se completaron y verificaron tres módulos (analizador con notación del banco y diagnósticos, métodos
@@ -149,3 +150,12 @@ archivos adjuntos y estado `latest` sin cambios. Comprobado: 0 enlaces relativos
   SHA-256 verificadas tras la CI y tras la descarga pública; texto generado con `scripts/notas_release.py` (0 enlaces
   relativos, 0 `<br>`). En la CI el diagnóstico contó 344/340/344 fórmulas (portable/instalada/reinstalada): la
   corrección 7e0293c no eliminó del todo la variación; pendiente de investigar (no afecta al uso).
+
+## v1.5.0 — Bisección por pasos y justificación de datos iniciales (INC-037)
+- **Motivo:** sugerencia de un estudiante: ver la gráfica antes de elegir los valores iniciales y poder justificarlos.
+  Bisección pasa a cuatro pasos como Regla falsa (gráfica e intervalos candidatos primero) y los cuatro métodos abren
+  su procedimiento, exportación e impresión con «Justificación de los datos iniciales».
+- **Verificación del integrador:** batería completa y golden intactos; justificación comprobada en los cuatro métodos
+  con x³ − 4x − 9. API: solo la clave nueva `datos_iniciales`.
+- **Sigue sin firma digital y sin prueba en Excel.** **Notas:** `docs/notas-v1.5.0.md`.
+
