@@ -119,7 +119,7 @@ test('navegador real: 11 módulos calculan y exportan, impresión emulada, móvi
       ['tab-inversa', `sec.querySelector('.btn-primary').click();`, false],
       ['tab-ecuaciones', `sec.querySelector('.btn-primary').click();`, false],
       ['tab-determinante', `sec.querySelector('.btn-primary').click();`, false],
-      ['tab-biseccion', `document.getElementById('bis-form').requestSubmit();`, true],
+      ['tab-biseccion', `document.getElementById('bis-graficar').click(); await wait(() => document.querySelector('#bis-candidates .rf-candidate')); document.querySelector('#bis-candidates .rf-candidate').click(); document.getElementById('bis-form').requestSubmit();`, true],
       ['tab-regla-falsa', `document.getElementById('rf-form-funcion').requestSubmit(); await wait(() => document.querySelector('#rf-candidates .rf-candidate')); document.querySelector('#rf-candidates .rf-candidate').click(); document.getElementById('rf-form-intervalo').requestSubmit(); await wait(() => !document.getElementById('rf-card-4').hidden); document.getElementById('rf-form-metodo').requestSubmit();`, true],
       ['tab-newton-raphson', `document.getElementById('nr-function-form').requestSubmit(); await wait(() => !document.getElementById('nr-card-2').hidden); document.getElementById('nr-x0').value='1.5'; document.getElementById('nr-initial-form').requestSubmit(); await wait(() => !document.getElementById('nr-card-4').hidden); document.getElementById('nr-solve-form').requestSubmit();`, true],
       ['tab-secante', `document.getElementById('sc-graph-form').requestSubmit(); await wait(() => !document.getElementById('sc-card-2').hidden); document.getElementById('sc-x0').value='1'; document.getElementById('sc-x1').value='2'; document.getElementById('sc-initial-form').requestSubmit(); await wait(() => !document.getElementById('sc-card-4').hidden); document.getElementById('sc-solve-form').requestSubmit();`, true],
@@ -142,6 +142,9 @@ test('navegador real: 11 módulos calculan y exportan, impresión emulada, móvi
         return { ...window.__cap, okLatex: window.__cap.latex.includes('\\\\usepackage[spanish]{babel}') && window.__cap.latex.includes('\\\\end{document}') };
       })()`);
       assert.ok(r.okLatex, `LaTeX incompleto en ${tab}`);
+      if (['tab-biseccion','tab-regla-falsa','tab-newton-raphson','tab-secante'].includes(tab)) {
+        assert.ok(r.latex.includes('Justificación de los datos iniciales'), tab);
+      }
       if (conCSV) assert.ok(r.bom && r.csv.includes(';') && r.csv.includes('\r\n') && r.file.endsWith('.csv'), `CSV inválido en ${tab}`);
     }
     if (capDir) { await cdp.evalJS(`window.scrollTo(0,0); document.getElementById('notification-toast').classList.add('hidden'); document.querySelector('#tab-iterativos .exp-trigger').click();`); fs.writeFileSync(path.join(capDir, 'escritorio-menu.png'), Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png' })).data, 'base64')); await cdp.evalJS(`document.querySelector('#tab-iterativos .exp-trigger').click();`); }
