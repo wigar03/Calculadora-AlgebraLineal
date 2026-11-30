@@ -149,6 +149,8 @@ test('navegador real: 11 módulos calculan y exportan, impresión emulada, móvi
         await cdp.send('Emulation.setEmulatedMedia',{media:'print'});
         const inicial = await cdp.evalJS(`({display:getComputedStyle(document.querySelector('${selector}')).display,text:document.querySelector('${selector}').textContent})`);
         assert.equal(inicial.display,'block');assert.ok(inicial.text.includes('Justificación de los datos iniciales'));
+        const pdf = Buffer.from((await cdp.send('Page.printToPDF',{printBackground:true})).data,'base64');
+        assert.equal(pdf.subarray(0,5).toString(),'%PDF-');assert.ok(pdf.length>2000,tab);
         await cdp.send('Emulation.setEmulatedMedia',{media:'screen'});
       }
       if (conCSV) assert.ok(r.bom && r.csv.includes(';') && r.csv.includes('\r\n') && r.file.endsWith('.csv'), `CSV inválido en ${tab}`);
