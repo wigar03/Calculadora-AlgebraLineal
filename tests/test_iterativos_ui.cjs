@@ -141,6 +141,9 @@ test('regresión: index.html conserva intactos los módulos de v1.0.0-rc.2 y val
   const actual = fs.readFileSync(path.join(ROOT, 'src/ui/web/index.html'), 'utf8').replace(/\r\n/g, '\n');
   const normalizarV = s => s.replace(/\?v=[0-9a-f]+/g, '?v=HASH');
   const sinModulo11 = actual
+    // INC-037: solo el módulo 07 aprobado vuelve a su marcado anterior para la huella histórica.
+    .replace(/<section id="tab-biseccion"[\s\S]*?<\/section>/,
+      () => JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/biseccion_pre_inc037.json'), 'utf8')))
     // INC-035 C-23: solo el porcentaje de zoom aprobado para Newton-Raphson.
     .replace(/<!-- INC-035 C-23 --><span[^>]*id="nr-zoom-level"[^>]*>100%<\/span><!-- \/INC-035 C-23 -->/, '')
     // INC-035 C-28b: solo los tres contenedores R², su CSS y su script aprobados.
