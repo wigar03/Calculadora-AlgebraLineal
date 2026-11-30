@@ -191,10 +191,10 @@
     const curvaPath = crearElemento("path", { d: datosBase.camino, fill: "none", "stroke-width": "2", class: "bis-curve", "vector-effect": "non-scaling-stroke" });
     grupoGrafica.append(curvaPath);
 
-    const raizLinea = crearElemento("line", { x1: datosBase.raizX, x2: datosBase.raizX, y1: 28, y2: 248, "stroke-dasharray": "5 4", class: "bis-root", "vector-effect": "non-scaling-stroke" });
+    const raizLinea = crearElemento("line", { x1: datosBase.raizX ?? 0, x2: datosBase.raizX ?? 0, y1: 28, y2: 248, "stroke-dasharray": "5 4", class: "bis-root", "vector-effect": "non-scaling-stroke" });
     grupoGrafica.append(raizLinea);
 
-    const raizPunto = crearElemento("circle", { cx: datosBase.raizX, cy: datosBase.raizY, r: "4", class: "bis-root" });
+    const raizPunto = crearElemento("circle", { cx: datosBase.raizX ?? 0, cy: datosBase.raizY ?? 0, r: "4", class: "bis-root" });
     grupoGrafica.append(raizPunto);
     if (!hayRaiz) {
       for (const elemento of [bandaRect, raizLinea, raizPunto]) elemento.style.display = "none";
@@ -680,9 +680,11 @@
         dibujarGrafica(grafica, graficaPrevia);
         candidatos.replaceChildren();
         for (const c of analisis.intervalos) {
-          const elegir = crearMixto("button", `$[${numeroLatex(c.xl, true)},\\;${numeroLatex(c.xu, true)}]$`, "rf-candidate");
+          const elegir = crearMixto("button", `$[${numeroLatex(c.xl)},\\;${numeroLatex(c.xu)}]$`, "rf-candidate");
           elegir.type = "button";
-          elegir.append(crearMixto("small", `$f(a)=${numeroLatex(c.f_xl, true)},\\;f(b)=${numeroLatex(c.f_xu, true)}$`));
+          elegir.title = `a = ${c.xl}; b = ${c.xu}; f(a) = ${c.f_xl}; f(b) = ${c.f_xu}`;
+          elegir.append(crearMixto("small", `$f(a)=${numeroLatex(c.f_xl)}$`),
+            crearMixto("small", `$f(b)=${numeroLatex(c.f_xu)}$`));
           elegir.addEventListener("click", () => {
             form.elements.a.value = String(c.xl); form.elements.b.value = String(c.xu);
             revisionConsejo++; consejo.replaceChildren();

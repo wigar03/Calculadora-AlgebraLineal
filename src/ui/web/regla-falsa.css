@@ -110,11 +110,12 @@
   /* Una sola columna: la gráfica se intercala justo después del paso 1. */
   .regla-falsa-pane .rf-layout { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
   .regla-falsa-pane .rf-column { display: contents; }
-  .regla-falsa-pane #rf-card-1 { order: 1; }
+  .regla-falsa-pane #rf-card-1, .regla-falsa-pane #bis-card-1 { order: 1; }
   .regla-falsa-pane .rf-graph-card { order: 2; position: static; border-top: 1px solid var(--bis-ink); padding-top: 1.4rem; }
-  .regla-falsa-pane #rf-card-2 { order: 3; }
-  .regla-falsa-pane #rf-card-3 { order: 4; }
-  .regla-falsa-pane #rf-card-4 { order: 5; }
+  .regla-falsa-pane #rf-card-2, .regla-falsa-pane #bis-card-2 { order: 3; }
+  .regla-falsa-pane #rf-card-3, .regla-falsa-pane #bis-card-3 { order: 4; }
+  .regla-falsa-pane #rf-card-4, .regla-falsa-pane #bis-card-4 { order: 5; }
+  .regla-falsa-pane #bis-table-card { order: 6; }
   .regla-falsa-pane td.rf-action-cell { text-align: left; }
 }
 @media (max-width: 680px) {
