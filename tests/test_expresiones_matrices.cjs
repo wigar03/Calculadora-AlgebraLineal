@@ -74,3 +74,21 @@ test('INC-038: C-27 identifica las casillas vacías de C y conserva fracciones',
   assert.match(html, /id="mat-expresion"[^>]*aria-describedby="mat-expresion-ayuda"/);
   assert.match(html, /for="mat-expresion"/);
 });
+
+test('INC-038: C completamente vacía se envía sin definir y el error se anuncia como texto', async () => {
+  const { el, c, matriz, registros } = pagina();
+  matriz('A', [[1]]); matriz('C', [['']]); el('mat-expresion').value = 'A+C';
+  let cuerpo;
+  c.fetch = async (_, opts) => {
+    cuerpo = JSON.parse(opts.body);
+    return { ok: false, json: async () => ({ error: 'La expresión usa C, pero C está vacía. <b>Entrada</b>' }) };
+  };
+  await c.calcularExpresionMatrices();
+  assert.deepEqual(cuerpo.C, []); assert.equal(registros.length, 0);
+  assert.equal(el('mat-badge-status').innerText, 'Error');
+  assert.equal(el('mat-calcular-expresion').disabled, false);
+  const aviso = el('mat-result-content').children[0];
+  assert.equal(aviso.role, 'alert');
+  assert.match(aviso.children[1].textContent, /C está vacía/);
+  assert.match(aviso.children[1].textContent, /<b>Entrada<\/b>/);
+});

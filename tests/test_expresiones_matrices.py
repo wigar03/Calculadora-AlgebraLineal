@@ -52,9 +52,19 @@ class TestExpresionesMatrices(unittest.TestCase):
                  ({"expresion": "1/0A"}, "denominador"),
                  ({"expresion": "9" * 65 + "A"}, "dígitos"),
                  ({"expresion": "A" * 501}, "caracteres"),
+                 ({"expresion": "+".join(["A"] * 121)}, "términos"),
+                 *[({"expresion": e}, "posición") for e in
+                   ("__import__('os')", "A[0]", "2 3A", "A/2", "D", "", "A^2")],
                  ({"expresion": "C", "C": [[1]] * 9}, "entre 1 y 8")]
         for cuerpo, mensaje in casos:
             with self.subTest(cuerpo=cuerpo):
                 estado, d = consultar(self.url, RUTA, {"A": [[1]], "B": [[2]], **cuerpo})
                 self.assertEqual(estado, 400, d)
                 self.assertIn(mensaje, d["error"])
+
+    def test_solo_valida_dimensiones_de_matrices_usadas_y_conserva_terminos(self):
+        estado, d = consultar(self.url, RUTA, {"A": [["1/3", "0.1"]], "B": [[1]], "expresion": "A-A+A"})
+        self.assertEqual(estado, 200, d)
+        self.assertEqual(d["matriz_resultado"], [["1/3", "1/10"]])
+        self.assertEqual(len(d["pasos"]), 2)
+        self.assertEqual(set(d["matrices_entrada"]), {"A"})
