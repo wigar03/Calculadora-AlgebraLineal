@@ -921,6 +921,10 @@ function inicializarModuloMatrices() {
   ["input", "change"].forEach(tipo => entradas?.addEventListener(tipo, invalidarResultadoMatrices));
   renderizarMatrizA();
   renderizarMatrizB();
+  renderizarMatrizC();
+  document.getElementById("mat-expresion")?.addEventListener("keydown", evento => {
+    if (evento.key === "Enter") { evento.preventDefault(); calcularExpresionMatrices(); }
+  });
   cargarEjemploMatrices(1);
 }
 
@@ -984,6 +988,32 @@ function renderizarMatrizB() {
   }
 }
 
+function cambiarDimMatC(dr, dp) {
+  for (const [id, cambio] of [["mat-c-r", dr], ["mat-c-r_col", dp]]) {
+    const el = document.getElementById(id);
+    if (cambio) el.value = Math.max(1, Math.min(8, (parseInt(el.value, 10) || 2) + cambio));
+  }
+  renderizarMatrizC();
+}
+
+function renderizarMatrizC() {
+  invalidarResultadoMatrices();
+  window.ExportarUI?.limpiar("tab-matrices");
+  const r = parseInt(document.getElementById("mat-c-r").value, 10) || 2;
+  const p = parseInt(document.getElementById("mat-c-r_col").value, 10) || 2;
+  const grid = document.getElementById("mat-c-grid");
+  grid.style.gridTemplateColumns = `repeat(${p}, auto)`;
+  grid.innerHTML = "";
+  for (let i = 0; i < r; i++) for (let j = 0; j < p; j++) {
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.className = "cell-input";
+    inp.id = `mat-c-${i}-${j}`;
+    inp.setAttribute("aria-label", `C[${i + 1},${j + 1}]`);
+    grid.appendChild(inp);
+  }
+}
+
 function obtenerMatrizValores(prefijo, filas, cols, vacias) {
   const M = [];
   for (let i = 0; i < filas; i++) {
@@ -1019,6 +1049,8 @@ function limpiarModuloMatrices() {
   }
   const elK = document.getElementById("mat-scalar-k");
   if (elK) elK.value = "1";
+  document.getElementById("mat-c-grid").querySelectorAll("input").forEach(el => { el.value = ""; });
+  document.getElementById("mat-expresion").value = "";
 
   const badge = document.getElementById("mat-badge-status");
   const resultBox = document.getElementById("mat-result-content");
@@ -1029,7 +1061,7 @@ function limpiarModuloMatrices() {
   if (resultBox) {
     resultBox.innerHTML = '<p class="placeholder-text">Seleccione una operación matricial para calcular.</p>';
   }
-  mostrarToast("Matrices A y B limpiadas.");
+  mostrarToast("Matrices A, B y C limpiadas.");
 }
 
 function cargarEjemploMatrices(tipo) {
