@@ -147,6 +147,39 @@ test('navegador real: 11 módulos calculan y exportan, impresión emulada, móvi
       }
       if (conCSV) assert.ok(r.bom && r.csv.includes(';') && r.csv.includes('\r\n') && r.file.endsWith('.csv'), `CSV inválido en ${tab}`);
     }
+    // INC-037: ejercicio III-1, desde la gráfica hasta la raíz, en ambos tamaños y temas.
+    const referencia = Number(JSON.parse(fs.readFileSync(path.join(ROOT,'tests/validacion/referencias.json'),'utf8')).raices['III-1']['raices_en_[-10,10]'][0]);
+    for (const width of [1440,390]) for (const theme of ['light','dark']) {
+      await cdp.send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width===390});
+      const bis = await cdp.evalJS(`(async()=>{
+        const el=id=>document.getElementById(id), wait=fn=>new Promise((ok,ko)=>{
+          const start=Date.now(); (function p(){if(fn())ok();else if(Date.now()-start>12000)ko(Error('Bisección INC-037'));else setTimeout(p,25);})();});
+        document.querySelector('[data-tab="tab-biseccion"]').click(); el('bis-clear').click();
+        if(document.documentElement.getAttribute('data-theme')!=='${theme}')el('btn-theme-toggle').click();
+        for(const [id,value] of [['bis-funcion','x^3-4*x-9'],['bis-graph-a','2'],['bis-graph-b','3']]){
+          el(id).value=value; el(id).dispatchEvent(new Event('input',{bubbles:true}));
+        }
+        el('bis-graficar').click(); await wait(()=>document.querySelector('#bis-candidates button'));
+        if(el('bis-plot').hidden || !el('bis-zoom-focus').disabled)throw Error('Gráfica previa incorrecta');
+        document.querySelector('#bis-candidates button').click();
+        el('bis-tolerancia').value='1e-6';el('bis-tolerancia').dispatchEvent(new Event('input',{bubbles:true}));
+        el('bis-form').requestSubmit(); await wait(()=>el('bis-status').textContent==='Cálculo completado');
+        const raiz=Number(document.querySelector('#bis-result dd').title);
+        const rect=id=>el(id).getBoundingClientRect();
+        const orden=rect('bis-card-1').bottom<=el('bis-plot').closest('.rf-graph-card').getBoundingClientRect().top
+          && el('bis-plot').closest('.rf-graph-card').getBoundingClientRect().bottom<=rect('bis-card-2').top;
+        el('bis-zoom-focus').click(); const zoom=parseInt(el('bis-zoom-level').textContent);
+        el('bis-zoom-reset').click();window.scrollTo(0,0);
+        return {raiz,orden,zoom,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
+          exportable:!document.querySelector('#tab-biseccion .exp-trigger').disabled,
+          filas:document.querySelectorAll('#bis-table tbody tr').length};
+      })()`);
+      assert.ok(Math.abs(bis.raiz-referencia)<=1e-6,JSON.stringify(bis));
+      assert.ok(bis.exportable && bis.filas>0 && bis.zoom>100 && bis.overflow<=0,JSON.stringify(bis));
+      if(width===390)assert.ok(bis.orden,'En móvil, gráfica entre función e intervalo');
+    }
+    await cdp.evalJS(`document.querySelector('[data-tab="tab-iterativos"]').click();`);
+    await cdp.send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
     if (capDir) { await cdp.evalJS(`window.scrollTo(0,0); document.getElementById('notification-toast').classList.add('hidden'); document.querySelector('#tab-iterativos .exp-trigger').click();`); fs.writeFileSync(path.join(capDir, 'escritorio-menu.png'), Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'png' })).data, 'base64')); await cdp.evalJS(`document.querySelector('#tab-iterativos .exp-trigger').click();`); }
     await cdp.send('Emulation.setEmulatedMedia', { media: 'print' });
     const imp = await cdp.evalJS(`(window.scrollTo(0,0), { side: getComputedStyle(document.getElementById('module-sidebar')).display, exp: getComputedStyle(document.querySelector('#tab-iterativos .exp-control')).display, activas: [...document.querySelectorAll('.tab-pane')].filter(x => getComputedStyle(x).display !== 'none').map(x => x.id), thead: getComputedStyle(document.querySelector('#tab-iterativos thead')).display, trBreak: getComputedStyle(document.querySelector('#tab-iterativos tbody tr')).breakInside })`);
