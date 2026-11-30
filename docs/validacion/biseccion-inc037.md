@@ -30,7 +30,7 @@ Pruebas nuevas ejecutadas primero en rojo y luego en verde: `tests/test_justific
 |---|---|
 | `python -m unittest discover tests -v` | 565 pruebas, OK; 4 omisiones por herramientas externas |
 | Cada `tests/*.cjs` con `node --test` | 148 pruebas en 24 archivos, todas OK |
-| `python scripts/verificar_markdown.py` | 17 documentos públicos y 42 internos; 0 problemas |
+| `python scripts/verificar_markdown.py` | 17 documentos públicos y 43 internos; 0 problemas |
 | Golden API | 43 respuestas conservadas; archivos y pruebas de validación intactos |
 | Exportación de cuatro métodos | LaTeX con KaTeX estricto; justificación oculta en pantalla y visible al imprimir |
 | PDF desde Chrome | Cuatro PDF reales generados con `Page.printToPDF`, cabecera PDF y contenido no vacío |
@@ -44,7 +44,7 @@ La compilación del LaTeX con `pdflatex` y la reapertura de CSV en Gnumeric/Libr
 Ejercicio III-1 del banco: `x^3-4*x-9`, rango `[2,3]`, candidato `[2,3]`, criterio de ancho del intervalo,
 tolerancia `1e-6`. Referencia independiente: `2.70652795449793495272020686559`.
 
-Resultado observado: `2.7065281867980957`, 21 iteraciones, residuo `0.00000417580041700516` y
+Resultado observado: `2.7065281867980957`, 21 iteraciones, residuo `4.175800416561515e-6` y
 error frente a la referencia de aproximadamente `2.323e-7`, menor que `1e-6`.
 
 Se recorrió graficar → elegir candidato → resolver en Chrome automatizado a 1440 y 390 px, con tema claro y oscuro.
