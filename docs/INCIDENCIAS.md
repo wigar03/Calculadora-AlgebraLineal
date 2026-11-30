@@ -2,6 +2,13 @@
 
 Formato: ID · fecha · tipo (fuente / analizador / motor / presentación / infraestructura) · estado.
 
+## INC-036 · 2026-11-30 · motor/presentación · IMPLEMENTADA EN RAMA, pendiente de revisión e integración
+Sugerencia de un alumno para el banco final 20–29: Inversa mostraba el valor del determinante solo para 2×2.
+Se añade el determinante exacto para cualquier orden admitido y la justificación al principio del resultado,
+también singular, con un paso previo a la reducción en el procedimiento exportable. Sin controles nuevos.
+Commits `b6e8343` y `91c1eb5`; referencias II-1…II-10 y batería local completas en `VALIDACION-EJERCICIOS.md`.
+No cambian campos heredados ni golden; el integrador debe revisar y ejecutar sus comprobaciones antes de cerrar.
+
 ## INC-001 · 2026-11-23 · fuente · CERRADA como limitación del enunciado (decisión del propietario)
 **IV-2 y IV-5 no tienen igualdad.** En el XML del banco ampliado, cada uno contiene solo un `m:rad` OMML:
 IV-2 `√(2x³/(x−3))`, IV-5 `√((x+4)/(x−1))`. No hay `=`, lado derecho, texto oculto, control de cambios ni

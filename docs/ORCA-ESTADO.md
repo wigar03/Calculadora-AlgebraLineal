@@ -21,6 +21,13 @@
 - Prueba en Windows 10 real; pruebas con estudiantes y docentes; lector de pantalla.
 - Limpieza de ramas de trabajo ya integradas (borrarlas es irreversible).
 
+## 2026-11-30 — inversa con determinante, pendiente de revisión del integrador
+- Rama `wigar03/orca/inversa-determinante`: determinante exacto con Bareiss y justificación de invertibilidad
+  en la API, al inicio del resultado de Inversa y antes de la reducción en la exportación LaTeX.
+- II-1…II-10: ambos métodos coinciden con las referencias independientes; también singular, 1×1 y 2×2 racional.
+- Batería local: 562 pruebas Python OK (4 omisiones por herramientas externas), 144 pruebas Node en 23 archivos
+  OK y verificación Markdown sin problemas. Golden intacto; revisión e integración aún pendientes.
+
 ## Agentes (Run `run_e96b75f55a83`)
 | Agente | Cuenta / modelo | Área |
 |---|---|---|

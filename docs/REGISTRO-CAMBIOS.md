@@ -67,3 +67,12 @@ Todos los commits de agentes se integraron con `cherry-pick` (autoría del propi
 | `orca/ux-lineal` (Codex 1) | C-27 en 01-06 (aviso de casillas vacías) y C-26 (Inversa 1×1, Cofactores ≤ 6) | `app.js`, `index.html` |
 | `orca/ux-numerico` (Codex 2) | C-22, C-24, C-27 en el módulo 11, C-28a y C-23 parcial | vistas 07-11, `src/procedimientos/numerico.py`, `web_server.py` |
 
+## 2026-11-30 — determinante en el resultado de Inversa (pendiente de integración)
+| Commit | Motivo | Archivos principales |
+|---|---|---|
+| b6e8343 | determinante exacto para cualquier orden admitido, justificación y paso exportable; referencias II-1…II-10 | `src/matrices/inversa.py`, `web_server.py`, `src/procedimientos/lineal.py`, `tests/test_inversa_determinante.py` |
+| 91c1eb5 | determinante con KaTeX antes de la inversa, también singular; prueba de vista | `app.js`, `index.html`, `tests/test_lineal_ui.cjs` |
+
+Solo cambia `app.js?v=c97ffdf83443` en `index.html`: SHA-256 sobre contenido LF para invalidar la caché.
+La huella normalizada del marcado permanece intacta; no se cambia el valor esperado de su prueba de regresión.
+

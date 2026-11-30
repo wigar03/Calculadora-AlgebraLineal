@@ -94,3 +94,15 @@ Prueba: `tests/test_validacion_banco_final.py` (HTTP contra `referencias_final.j
 | Condición de la raíz (31, 36, 38, 39) | 39 con x0 = 0,1: «real» acepta x ≈ 0; «positiva no nula» lo rechaza (`raiz_no_admisible`) | correcto; raíz positiva de referencia ≈ 2,0859346 |
 | Recomendación de método | x³−4x−9 en [2,3]; (x−1)²; ln(x+1)/(x²−4)+0,1 en [1,3] con polo en 2: no recomienda sin intervalo válido | prudente; no afirma convergencia |
 
+## 2026-11-30 — II-1…II-10 / banco final 20–29: inversa con determinante
+Evidencia local en `tests/test_inversa_determinante.py`, pendiente de revisión independiente del integrador.
+Las 20 consultas HTTP (10 ejercicios × Gauss y Gauss-Jordan) devuelven el determinante exacto de
+`tests/validacion/referencias.json` y verifican el producto con la inversa mediante `Fraction`.
+Otros 10 casos HTTP cubren matrices singulares de órdenes 1, 2 y 3, una 1×1 racional y una 2×2 con intercambio
+de filas y determinante $-1/6$. Se comprueban la justificación, la posición del paso nuevo y su exportación LaTeX.
+La prueba de vista en `tests/test_lineal_ui.cjs` comprueba órdenes 1–4 y KaTeX estricto; en el navegador de Orca
+se comprobaron II-1 ($\det(A)=-146$) y una singular ($\det(A)=0$), antes del resultado, sin errores KaTeX.
+
+Batería completa: 562 pruebas Python OK (4 omisiones: pdflatex/motor TeX, ssconvert y soffice ausentes),
+144 pruebas Node en 23 archivos OK y Markdown sin problemas. `tests/test_golden_api.py` pasa sin editar golden.
+
