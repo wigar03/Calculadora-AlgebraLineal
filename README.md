@@ -22,7 +22,7 @@ La misma interfaz funciona en el navegador y en una aplicación de escritorio.
 | Inversa | Determinante exacto, justificación de invertibilidad, Gauss y Gauss-Jordan y verificación; orden 1–6. |
 | Sistemas $`Ax = b`$ | Forma $`A\cdot X=B`$, solución única, infinitas soluciones o incompatibilidad; hasta 10 ecuaciones y 10 incógnitas. |
 | Determinantes | Cofactores hasta orden 6 y LU hasta orden 8, con comparación de eficiencia. |
-| Bisección | Intervalos, validaciones, errores e historial de iteraciones. |
+| Bisección | Gráfica y candidatos antes de elegir el intervalo, parámetros, validaciones e iteraciones. |
 | Regla falsa | Intervalos, rectas secantes, errores e historial de iteraciones. |
 | Newton-Raphson | Derivada simbólica, punto inicial manual, tangentes y criterios de parada. |
 | Secante | Dos puntos manuales, rectas secantes e historial de aproximaciones. |
@@ -35,10 +35,12 @@ y residuo. Las gráficas son orientativas y no demuestran continuidad ni converg
 Puedes copiar LaTeX, exportar CSV para hojas de cálculo en español e imprimir o guardar como PDF.
 En Matrices, «Usar resultado como A» permite encadenar operaciones como `2A+B` o `A+B+C` conservando fracciones exactas.
 
-La [versión 1.4.0](docs/notas-v1.4.0.md), a sugerencia de un alumno, muestra el determinante exacto y justifica
-la existencia de la inversa en el propio módulo Inversa, también en el procedimiento y la exportación LaTeX.
-Permite resolver completos los ejercicios 20–29 del banco final en un solo módulo. Conserva los resultados,
-los controles y las capacidades de [v1.3.0](docs/notas-v1.3.0.md).
+La [versión 1.5.0](docs/notas-v1.5.0.md), a sugerencia de un estudiante, organiza Bisección por pasos:
+función y gráfica con candidatos, intervalo, parámetros y resolución. Regla falsa, Newton-Raphson y Secante
+ya graficaban antes de pedir los valores iniciales. Los cuatro métodos incorporan «Justificación de los datos
+iniciales» al comienzo del procedimiento, la exportación LaTeX y la impresión, sin cambiar los resultados.
+Conserva las capacidades de [v1.4.0](docs/notas-v1.4.0.md), incluido el determinante exacto y la justificación
+de la inversa para resolver los ejercicios 20–29 del banco final en un solo módulo.
 
 Conserva la cobertura de los ejercicios 50–64 incorporada en [v1.1.0](docs/notas-v1.1.0.md). Los cuatro métodos de raíces
 añaden condición de la raíz, orientación con «Recomendar método» y estimación del orden observado y la constante

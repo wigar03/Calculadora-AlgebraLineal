@@ -350,6 +350,21 @@ Cumpliendo la especificación requerida, la aplicación evalúa e informa **ante
 matemática mientras escribe, sin cambiar la entrada. La vista ayuda a revisar la notación, pero no evalúa
 el dominio ni certifica continuidad.
 
+**Justificación de los datos iniciales.** Desde v1.5.0, los cuatro métodos empiezan el procedimiento,
+la exportación LaTeX y la impresión con un paso de ese nombre, usando las evaluaciones del cálculo:
+
+- **Bisección y Regla falsa:** muestran $`f(a)`$ y $`f(b)`$ con sus signos. Si la función es continua en
+  $`[a,b]`$ y los signos son opuestos, existe al menos una raíz en ese intervalo; no se garantiza unicidad.
+- **Newton-Raphson:** muestra $`f(x_0)`$ y $`f'(x_0)`$. Una derivada inicial definida y distinta de cero permite
+  calcular la primera tangente, sin garantizar convergencia.
+- **Secante:** muestra $`f(x_0)`$ y $`f(x_1)`$. Con puntos distintos y evaluaciones distintas se puede trazar
+  la primera secante, sin garantizar convergencia ni exigir cambio de signo.
+
+El paso identifica también un dato inicial que ya es raíz o una derivada o denominador nulos que impiden
+iterar. La gráfica y el muestreo no demuestran continuidad ni sustituyen el análisis del dominio.
+Regla falsa, Newton-Raphson y Secante ya mostraban la gráfica antes de pedir los valores iniciales;
+desde v1.5.0 Bisección permite seguir ese mismo orden de exploración y elección.
+
 **Condición de la raíz.** El selector ofrece cualquier raíz real, positiva o positiva no nula. Las dos opciones
 positivas exigen $`x\gt0`$ y excluyen cero; no basta con acercarse a la raíz cero cuando el enunciado la excluye.
 Seleccione la condición antes de resolver y revise su comprobación en el resultado y el procedimiento exportado.
@@ -384,7 +399,19 @@ devuelve `recomendado`, `metodos` con motivos y `justificacion`. Puede no recome
 
 ### Módulo 7: Método de Bisección
 
-Abra la pestaña **Método de Bisección**. Ingrese una función continua en todo el intervalo $`[a,b]`$, con $`a < b`$ y valores $`f(a)`$ y $`f(b)`$ de signos opuestos. Si un extremo se evalúa como cero, se informa directamente sin iteraciones. El cambio de signo garantiza existencia de una raíz únicamente bajo la hipótesis de continuidad; no garantiza unicidad. La aplicación no demuestra automáticamente esa hipótesis.
+Abra la pestaña **Método de Bisección**. Desde v1.5.0, a sugerencia de un estudiante, sigue cuatro pasos,
+como Regla falsa, para explorar la gráfica antes de elegir los datos del cálculo:
+
+1. **Función y gráfica.** Ingrese la función y el rango de exploración, y pulse **Graficar función**.
+   Se muestran la curva y los candidatos con cambio de signo antes de pedir el intervalo de resolución
+   y sus parámetros.
+2. **Intervalo.** Pulse un candidato para rellenar $`a`$ y $`b`$, o escriba los extremos a mano.
+3. **Parámetros.** Seleccione criterio de parada, tolerancia, máximo de iteraciones y condición de la raíz.
+   Puede consultar **Recomendar método** con esos datos.
+4. **Resolver.** Obtenga la justificación de los datos iniciales, la tabla, la convergencia observada
+   y la gráfica de las iteraciones.
+
+Elija una función continua en todo el intervalo $`[a,b]`$, con $`a < b`$ y valores $`f(a)`$ y $`f(b)`$ de signos opuestos. Si un extremo se evalúa como cero, se informa directamente sin iteraciones. El cambio de signo garantiza existencia de una raíz únicamente bajo la hipótesis de continuidad; no garantiza unicidad. La aplicación no demuestra automáticamente esa hipótesis.
 
 Los módulos se seleccionan desde una **barra lateral izquierda**. En pantallas de hasta 900 px, el botón **Módulos** abre ese menú; puede cerrarlo seleccionando un módulo, haciendo clic fuera o pulsando Escape.
 
