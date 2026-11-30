@@ -66,6 +66,19 @@ def adaptar_matrices(respuesta, cuerpo):
     return p
 
 
+@registrar("/api/matrices/expresion")
+def adaptar_expresion_matrices(respuesta, cuerpo):
+    from src.matrices.expresiones import matriz_latex
+    return procedimiento("matrices", respuesta["titulo_operacion"],
+        entrada=[_item(k, matriz_latex(v)) for k, v in respuesta["matrices_entrada"].items()] +
+                [_item("Expresión", respuesta["expresion_latex"])],
+        pasos=deepcopy(respuesta["pasos"]),
+        resultado=[_item("Resultado", matriz_latex(respuesta["matriz_resultado"]))],
+        verificacion=respuesta["verificacion"],
+        tablas=[tabla("Matriz resultado", [f"Columna {j+1}" for j in range(len(respuesta["matriz_resultado"][0]))],
+                      respuesta["matriz_resultado"])])
+
+
 @registrar("/api/vectores/combinacion")
 def adaptar_combinacion(respuesta, cuerpo):
     p = _base(respuesta, "combinacion", "Combinación lineal")

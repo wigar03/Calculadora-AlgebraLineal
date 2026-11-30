@@ -50,6 +50,7 @@ from src.matrices.operaciones import (
     analizar_transpuesta_matriz,
 )
 from src.matrices.inversa import calcular_inversa_matriz
+from src.matrices.expresiones import analizar_expresion, evaluar_expresion
 from src.matrices.determinante import (
     calcular_determinante,
     analizar_eficiencia_determinante,
@@ -138,13 +139,15 @@ def validar_peticion(ruta, cuerpo):
         max_matriz = limites.EFICIENCIA_N_MAX
         _entero_acotado("El orden n", cuerpo.get("n", 3), limites.EFICIENCIA_N_MAX)
     if max_matriz:
-        for clave in ("A", "B"):
+        for clave in (("A", "B", "C") if ruta == "/api/matrices/expresion" else ("A", "B")):
             if clave in cuerpo:
                 _validar_lista(cuerpo[clave], clave, max_matriz, max_matriz)
         if "b" in cuerpo:
             _validar_lista(cuerpo["b"], "b", max_matriz)
         if "x0" in cuerpo and (modulo != "iterativos" or cuerpo["x0"] is not None):
             _validar_lista(cuerpo["x0"], "x0", max_matriz)
+    if ruta == "/api/matrices/expresion":
+        analizar_expresion(cuerpo.get("expresion"))
     if modulo == "vectores":
         max_vector = limites.COMBINACION_N_MAX if ruta.endswith("/combinacion") else limites.VECTOR_MAX
         for clave in ("u", "v", "b"):
@@ -398,6 +401,9 @@ class AlgebraLinearHandler(SimpleHTTPRequestHandler):
                 self._handle_vectores_combinacion(body)
             elif parsed.path == "/api/matrices/operar":
                 self._handle_matrices_operar(body)
+            elif parsed.path == "/api/matrices/expresion":
+                self._send_json(evaluar_expresion(body.get("expresion"),
+                                **{k: body[k] for k in ("A", "B", "C") if k in body}))
             elif parsed.path == "/api/matrices/inversa":
                 self._handle_matrices_inversa(body)
             elif parsed.path == "/api/ecuaciones/resolver":
