@@ -125,7 +125,7 @@ const HUELLA_SIN_MODULO_11 = '00c313d8e38776d46c827f91063b9bfe8ab6249024d652139a
 test('Carbon: controles y avisos accesibles, ayuda completa y criterio con residuo', () => {
   const html = fs.readFileSync(path.join(ROOT, 'src/ui/web/index.html'), 'utf8');
   const steppers = [...html.matchAll(/<div class="mini-stepper">([\s\S]*?)<\/div>/g)];
-  assert.equal(steppers.length, 4);
+  assert.equal(steppers.length, 6); // INC-038: filas y columnas de C aprobadas.
   for (const [, bloque] of steppers) {
     for (const [boton] of bloque.matchAll(/<button[^>]*>/g)) assert.match(boton, /aria-label="[^"]+"/);
   }
@@ -141,6 +141,9 @@ test('regresión: index.html conserva intactos los módulos de v1.0.0-rc.2 y val
   const actual = fs.readFileSync(path.join(ROOT, 'src/ui/web/index.html'), 'utf8').replace(/\r\n/g, '\n');
   const normalizarV = s => s.replace(/\?v=[0-9a-f]+/g, '?v=HASH');
   const sinModulo11 = actual
+    // INC-038: solo C, el campo de expresión y el título aprobados por el propietario.
+    .replace(/^ +<!-- INC-038 (?:C|expresión) -->\n[\s\S]*?^ +<!-- \/INC-038 (?:C|expresión) -->\n\n/gm, '')
+    .replace('<!-- INC-038 título -->Matrices A, B y C<!-- /INC-038 título -->', 'Matrices A y B')
     // INC-037: solo el módulo 07 aprobado vuelve a su marcado anterior para la huella histórica.
     .replace(/<section id="tab-biseccion"[\s\S]*?<\/section>/,
       () => JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/biseccion_pre_inc037.json'), 'utf8')))

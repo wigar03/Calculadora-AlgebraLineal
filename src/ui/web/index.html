@@ -367,7 +367,7 @@
           <!-- Entrada de Matrices A y B -->
           <div class="card card-input">
             <div class="card-header">
-              <h3><span class="notebook-section-number">01</span><span>Matrices A y B</span></h3>
+              <h3><span class="notebook-section-number">01</span><span><!-- INC-038 título -->Matrices A, B y C<!-- /INC-038 título --></span></h3>
               <span class="badge badge-dim">Órdenes dinámicos</span>
             </div>
 
@@ -423,10 +423,48 @@
               <div id="mat-b-grid" class="matrix-grid"></div>
             </div>
 
+            <!-- INC-038 C -->
+            <div class="matrix-setup-section">
+              <div class="matrix-setup-header">
+                <div class="section-subtitle" data-math>Matriz $C$ ($r\times p$)</div>
+                <div class="matrix-dims-steppers">
+                  <div class="dim-chip">
+                    <span data-math>Filas ($r$):</span>
+                    <div class="mini-stepper">
+                      <button type="button" aria-label="Reducir filas de C" onclick="cambiarDimMatC(-1, 0)"><i data-lucide="minus"></i></button>
+                      <input type="number" id="mat-c-r" aria-label="Filas de C" min="1" max="8" value="2" onchange="renderizarMatrizC()">
+                      <button type="button" aria-label="Aumentar filas de C" onclick="cambiarDimMatC(1, 0)"><i data-lucide="plus"></i></button>
+                    </div>
+                  </div>
+                  <div class="dim-chip">
+                    <span data-math>Cols ($p$):</span>
+                    <div class="mini-stepper">
+                      <button type="button" aria-label="Reducir columnas de C" onclick="cambiarDimMatC(0, -1)"><i data-lucide="minus"></i></button>
+                      <input type="number" id="mat-c-r_col" aria-label="Columnas de C" min="1" max="8" value="2" onchange="renderizarMatrizC()">
+                      <button type="button" aria-label="Aumentar columnas de C" onclick="cambiarDimMatC(0, 1)"><i data-lucide="plus"></i></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="mat-c-grid" class="matrix-grid"></div>
+            </div>
+            <!-- /INC-038 C -->
+
             <div class="selector-row">
               <label for="mat-scalar-k" class="field-label" data-math>Escalar $k$ para ($k\cdot A$):</label>
               <input type="text" id="mat-scalar-k" class="cell-input scalar-input" value="2" placeholder="Ej: -3, 1/2">
             </div>
+
+            <!-- INC-038 expresión -->
+            <div class="selector-row">
+              <label for="mat-expresion" class="field-label">Expresión</label>
+              <input type="text" id="mat-expresion" class="bis-input" maxlength="500" placeholder="Ej: A+B+C, 2A-B, 1/2A-C" aria-describedby="mat-expresion-ayuda">
+            </div>
+            <p id="mat-expresion-ayuda" class="result-explanation">Combina A, B y C con sumas, restas y escalares. No admite productos de matrices.</p>
+            <div class="action-grid">
+              <button type="button" class="btn-primary" id="mat-calcular-expresion" onclick="calcularExpresionMatrices()">Calcular expresión</button>
+            </div>
+            <!-- /INC-038 expresión -->
 
             <!-- Botones de Acciones Matriciales Básicas y Sub-apartado de Transpuesta -->
             <div class="action-grid action-grid-3">
