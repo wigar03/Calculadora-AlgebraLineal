@@ -24,6 +24,7 @@ from pathlib import Path
 from src.procedimientos import ADAPTADORES
 from src.ui.web_server import servidor_local
 from tests.test_golden_api import GOLDEN, consultar, equivalentes
+from tests.validacion.banco_final import MATRICES, EXPRESIONES
 
 ROOT = Path(__file__).resolve().parents[1]
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
@@ -73,6 +74,12 @@ def corpus_csv():
                 assert equivalentes({k: respuesta.get(k) for k in caso["respuesta"]}, caso["respuesta"])
                 if caso["ruta"] in ADAPTADORES:
                     procedimientos.append(respuesta["procedimiento"])
+        for ejercicio, expresiones in EXPRESIONES.items():
+            for expresion in expresiones:
+                estado, respuesta = consultar(url, "/api/matrices/expresion",
+                                              {**MATRICES[ejercicio], "expresion": expresion})
+                assert estado == 200, respuesta
+                procedimientos.append(respuesta["procedimiento"])
     return procedimientos
 
 
@@ -258,7 +265,7 @@ class TestCSVExterno(unittest.TestCase):
 
     def comprobar(self, motor, ejecutable):
         procedimientos = corpus_csv()
-        self.assertEqual(len(procedimientos), 34)
+        self.assertEqual(len(procedimientos), 46)  # INC-038: doce expresiones exportables.
         self.assertEqual(len({p["modulo"] for p in procedimientos}), 13)  # once módulos, dos rutas adicionales
         procedimientos = procedimientos + adversarios()
         textos = exportar(procedimientos)
