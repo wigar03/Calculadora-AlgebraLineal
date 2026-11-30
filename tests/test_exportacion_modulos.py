@@ -22,6 +22,7 @@ from src.core import limites
 from src.procedimientos import ADAPTADORES, adjuntar
 from src.ui.web_server import servidor_local
 from tests.test_golden_api import GOLDEN, consultar, equivalentes
+from tests.validacion.banco_final import MATRICES
 
 ROOT = Path(__file__).resolve().parents[1]
 NUMERO = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?\Z")
@@ -146,6 +147,16 @@ def corpus_real():
                 if ruta in ADAPTADORES:
                     assert "procedimiento" in respuesta, f"{ruta}: falta procedimiento en respuesta real"
                     casos.append({"id": consultas[-1]["id"], "procedimiento": respuesta["procedimiento"]})
+        # INC-038: las doce expresiones se exportan completas, sin encadenar respuestas.
+        referencia = json.loads((ROOT / "tests/validacion/referencias_final.json").read_text("utf-8"))["matrices"]
+        for ejercicio, expresiones in referencia.items():
+            for expresion, esperado in expresiones.items():
+                estado, respuesta = consultar(url, "/api/matrices/expresion",
+                                              {**MATRICES[ejercicio], "expresion": expresion})
+                assert estado == 200 and respuesta["matriz_resultado"] == esperado, respuesta
+                nombre = f"{ejercicio}_{expresion}"
+                consultas.append({"id": nombre})
+                casos.append({"id": nombre, "procedimiento": respuesta["procedimiento"]})
         for nombre, ruta, cuerpo, cantidad in entradas_largas():
             inicio = time.perf_counter()
             estado, respuesta = consultar(url, ruta, cuerpo)
@@ -209,8 +220,8 @@ class TestExportacionModulos(unittest.TestCase):
         assert len(cls.salidas) == len(cls.casos), "El puente Node perdió procedimientos"
 
     def test_cobertura_corpus_y_limites_reales(self):
-        self.assertEqual(len(self.consultas), 43 + 3)
-        self.assertEqual(len(self.casos), 34 + 3 + 1)  # INC-034 C-28a: análisis sin iterar.
+        self.assertEqual(len(self.consultas), 43 + 12 + 3)
+        self.assertEqual(len(self.casos), 34 + 12 + 3 + 1)  # INC-038 y C-28a: análisis sin iterar.
         modulos = {c["procedimiento"]["modulo"] for c in self.casos[:-4]}
         # Combinación lineal es una ruta propia del módulo de vectores.
         self.assertGreaterEqual(len(modulos), 11)
