@@ -13,7 +13,7 @@
 | v1.1.0 | 2026-11-27 | **release estable publicada** (CI 46053742806 en verde) | banco final 50-64, auditoría de coherencia, orden observado, condición y recomendación |
 | v1.2.0 | 2026-11-27 | **release estable publicada** (CI 46068086321 en verde) | propuestas de UX C-22…C-28 aprobadas (INC-034) |
 | v1.3.0 | 2026-11-27 | **release estable publicada** (CI 46071870459 en verde) | gráficas en R² y zoom de Newton (INC-035) |
-| v1.4.0 | 2026-11-30 | release estable (pendiente de CI del tag) | Inversa con determinante (INC-036) |
+| v1.4.0 | 2026-11-30 | **release estable publicada** (CI 46530111571 en verde) | Inversa con determinante (INC-036) |
 
 ## v1.0.0-rc.2 — por qué y por qué con este número
 - **Motivo:** se completaron y verificaron tres módulos (analizador con notación del banco y diagnósticos, métodos
@@ -144,3 +144,8 @@ archivos adjuntos y estado `latest` sin cambios. Comprobado: 0 enlaces relativos
 - **Verificación del integrador:** det de Inversa igual a `referencias.json` en II-1…II-10; golden intacto.
 - **Sigue sin firma digital y sin prueba en Excel.** **Notas:** `docs/notas-v1.4.0.md`.
 
+- **Publicación:** https://github.com/wigar03/Calculadora-AlgebraLineal/releases/tag/v1.4.0 (release normal, `latest`).
+  Etiqueta en 12ea5ca; CI de `main` (46529633263) y del tag (46530111571) en verde en Linux, Windows y `externos`.
+  SHA-256 verificadas tras la CI y tras la descarga pública; texto generado con `scripts/notas_release.py` (0 enlaces
+  relativos, 0 `<br>`). En la CI el diagnóstico contó 344/340/344 fórmulas (portable/instalada/reinstalada): la
+  corrección 7e0293c no eliminó del todo la variación; pendiente de investigar (no afecta al uso).
