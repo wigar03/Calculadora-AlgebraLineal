@@ -1,5 +1,25 @@
 # Historial de versiones
 
+## 1.5.0
+
+A sugerencia de un estudiante, Bisección permite explorar la gráfica antes de elegir el intervalo,
+y los cuatro métodos de raíces explican la elección de sus datos iniciales. Los resultados se conservan.
+
+- Bisección sigue cuatro pasos, como Regla falsa: función y gráfica, intervalo, parámetros y resolución.
+  «Graficar función» muestra la curva y los candidatos con cambio de signo antes de pedir los datos de resolución;
+  pulsar un candidato rellena los extremos del intervalo.
+- Después se eligen parámetros, condición de la raíz y «Recomendar método»; al resolver se conservan
+  la tabla, la convergencia observada y la gráfica de iteraciones.
+- Regla falsa, Newton-Raphson y Secante ya mostraban la gráfica antes de pedir los valores iniciales.
+- Los cuatro procedimientos, sus exportaciones LaTeX y la impresión empiezan con «Justificación de los datos
+  iniciales»: signos opuestos en Bisección y Regla falsa, derivada inicial no nula en Newton y evaluaciones
+  distintas en Secante. La existencia por cambio de signo requiere continuidad; los métodos abiertos no
+  garantizan convergencia.
+- Límites de v1.4.0 conservados: ejercicios 46 y 49 incompletos, ejecutables sin firma digital
+  que Windows puede bloquear según sus políticas y Excel no verificado directamente.
+
+Consulta las instrucciones de uso y los límites en las [notas de v1.5.0](docs/notas-v1.5.0.md).
+
 ## 1.4.0
 
 A sugerencia de un alumno, completa el resultado de Inversa con el determinante exacto,
