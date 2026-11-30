@@ -37,7 +37,8 @@
     const [a, b] = opciones.intervalo || res.intervalo_inicial;
     const puntos = opciones.puntos || res.grafica;
     const valores = puntos.filter(p => Number.isFinite(p.y)).map(p => p.y);
-    valores.push(0, res.f_raiz);
+    valores.push(0);
+    if (Number.isFinite(res.f_raiz)) valores.push(res.f_raiz);
     if (opciones.yMin !== undefined) valores.push(opciones.yMin);
     if (opciones.yMax !== undefined) valores.push(opciones.yMax);
     const escala = Math.max(...valores.map(Math.abs)) || 1;
@@ -57,7 +58,8 @@
     }
     const bx1 = x(res.intervalo_final[0]);
     const bx2 = x(res.intervalo_final[1]);
-    return { camino, eje: y(0), raizX: x(res.raiz), raizY: y(res.f_raiz),
+    return { camino, eje: y(0), raizX: Number.isFinite(res.raiz) ? x(res.raiz) : null,
+      raizY: Number.isFinite(res.f_raiz) ? y(res.f_raiz) : null,
       bandaX: bx1,
       bandaAncho: Math.max(2, Math.abs(bx2 - bx1)),
       minimo: minimo * escala, maximo: maximo * escala,
@@ -113,6 +115,7 @@
       controladorGraficaActual = null;
     }
 
+    const hayRaiz = Number.isFinite(res.raiz);
     const [initA, initB] = res.intervalo_inicial;
     const datosBase = datosGrafica(res);
     let initYMin = datosBase.minimo;
@@ -139,6 +142,7 @@
     const zoomResetBtn = document.getElementById("bis-zoom-reset");
     const zoomLevelEl = document.getElementById("bis-zoom-level");
     const lectura = document.getElementById("bis-readout");
+    if (zoomFocusBtn) zoomFocusBtn.disabled = !hayRaiz;
 
     if (controles) {
       controles.hidden = false;
@@ -151,7 +155,7 @@
     svg.setAttribute("viewBox", "0 0 600 300");
     svg.setAttribute("role", "img");
     svg.setAttribute("tabindex", "0");
-    svg.setAttribute("aria-label", `Gráfica interactiva de f(x). Intervalo [${formatear(xMin)}, ${formatear(xMax)}]. Raíz aproximada c = ${res.raiz}. Use controles, rueda del ratón o arrastre para hacer zoom.`);
+    svg.setAttribute("aria-label", `Gráfica interactiva de f(x). Intervalo [${formatear(xMin)}, ${formatear(xMax)}]. ${hayRaiz ? `Raíz aproximada c = ${res.raiz}.` : "Explore para elegir el intervalo."} Use controles, rueda del ratón o arrastre para hacer zoom.`);
 
     function crearElemento(tag, atributos, texto) {
       const nodo = document.createElementNS(svg.namespaceURI, tag);
@@ -192,6 +196,9 @@
 
     const raizPunto = crearElemento("circle", { cx: datosBase.raizX, cy: datosBase.raizY, r: "4", class: "bis-root" });
     grupoGrafica.append(raizPunto);
+    if (!hayRaiz) {
+      for (const elemento of [bandaRect, raizLinea, raizPunto]) elemento.style.display = "none";
+    }
 
     svg.append(grupoGrafica);
 
@@ -244,7 +251,7 @@
       const bLeft = Math.max(60, bx1);
       const bRight = Math.min(570, bx2);
       const bWidth = Math.max(2, bRight - bLeft);
-      if (bx2 >= 60 && bx1 <= 570) {
+      if (hayRaiz && bx2 >= 60 && bx1 <= 570) {
         bandaRect.setAttribute("x", bLeft.toFixed(2));
         bandaRect.setAttribute("width", bWidth.toFixed(2));
         bandaRect.style.display = "";
@@ -252,7 +259,7 @@
         bandaRect.style.display = "none";
       }
 
-      if (datos.raizX >= 60 && datos.raizX <= 570) {
+      if (hayRaiz && datos.raizX >= 60 && datos.raizX <= 570) {
         raizLinea.setAttribute("x1", datos.raizX.toFixed(2));
         raizLinea.setAttribute("x2", datos.raizX.toFixed(2));
         raizLinea.style.display = "";
@@ -260,7 +267,7 @@
         raizLinea.style.display = "none";
       }
 
-      if (datos.raizX >= 56 && datos.raizX <= 574 && datos.raizY >= 24 && datos.raizY <= 252) {
+      if (hayRaiz && datos.raizX >= 56 && datos.raizX <= 574 && datos.raizY >= 24 && datos.raizY <= 252) {
         raizPunto.setAttribute("cx", datos.raizX.toFixed(2));
         raizPunto.setAttribute("cy", datos.raizY.toFixed(2));
         raizPunto.style.display = "";
@@ -505,7 +512,7 @@
     };
 
     contenedor.replaceChildren(svg,
-      crearMixto("p", "Azul: $f(x)$. Verde: aproximación y franja del intervalo final. Navegación: use los controles (+ / − / ↺ / 🎯), la rueda del ratón o arrastre para hacer zoom y explorar la gráfica.", "bis-help"));
+      crearMixto("p", `Azul: $f(x)$. ${hayRaiz ? "Verde: aproximación y franja del intervalo final. " : "La gráfica es orientativa; el cambio de signo se valida al resolver. "}Navegación: use los controles (+ / − / ↺ / 🎯), la rueda del ratón o arrastre para hacer zoom y explorar la gráfica.`, "bis-help"));
     contenedor.hidden = false;
   }
 
