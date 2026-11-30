@@ -193,6 +193,17 @@ Este módulo implementa el cálculo y análisis formal de la inversa de una matr
 La interfaz y la API admiten matrices de orden 1 a 6. Para una matriz de un solo elemento no nulo,
 la inversa contiene su recíproco; si el elemento es cero, la matriz es singular.
 
+Desde v1.4.0, a sugerencia de un alumno, el resultado comienza con el determinante exacto para cualquier
+orden admitido y la justificación de la existencia de la inversa, antes de mostrar la matriz inversa:
+
+- $`\det(A) = -146 \neq 0`$, por tanto A es invertible.
+- $`\det(A) = 0`$, por tanto A no tiene inversa; la matriz es singular.
+
+El procedimiento y la exportación LaTeX incluyen el paso **Determinante y existencia de la inversa** antes
+de la reducción por filas. Así, los ejercicios 20–29 del banco final se resuelven completos en este módulo:
+determinante, inversa, justificación y comprobación de $`A\cdot A^{-1}=I_n`$. Se conservan los controles y
+los resultados matemáticos existentes.
+
 #### 1. Definición Formal
 Sea $`A`$ una matriz cuadrada de orden $`n \times n`$. Se dice que $`A`$ es **invertible** (o no singular) si existe una matriz $`C`$ de orden $`n \times n`$ tal que:
 

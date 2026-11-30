@@ -1,5 +1,20 @@
 # Historial de versiones
 
+## 1.4.0
+
+A sugerencia de un alumno, completa el resultado de Inversa con el determinante exacto,
+para resolver los ejercicios 20–29 del banco final en un solo módulo.
+
+- Muestra el determinante exacto para cualquier orden admitido antes de la matriz inversa.
+- Justifica su existencia: $`\det(A) = -146 \neq 0`$, por tanto A es invertible;
+  $`\det(A) = 0`$, por tanto A no tiene inversa.
+- Añade el paso «Determinante y existencia de la inversa» antes de la reducción en el procedimiento
+  y en la exportación LaTeX; conserva los resultados matemáticos y los controles existentes.
+- Límites de v1.3.0 conservados: ejercicios 46 y 49 incompletos, ejecutables sin firma digital
+  que Windows puede bloquear según sus políticas y Excel no verificado directamente.
+
+Consulta las instrucciones de uso y los límites en las [notas de v1.4.0](docs/notas-v1.4.0.md).
+
 ## 1.3.0
 
 Añade apoyo gráfico en el plano y completa los controles de Newton-Raphson,

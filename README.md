@@ -19,7 +19,7 @@ La misma interfaz funciona en el navegador y en una aplicación de escritorio.
 | Vectores | Suma, resta, escalar y producto punto; dimensión $`n`$: $`1 \le n \le 20`$. |
 | Combinación lineal | Pertenencia e independencia mediante rangos, relación, despeje y verificación algebraica; hasta 10 vectores de dimensión 15. |
 | Matrices | Suma, resta, escalar, producto y transpuesta; hasta 8 filas y 8 columnas. |
-| Inversa | Gauss y Gauss-Jordan, singularidad y verificación; orden 1–6. |
+| Inversa | Determinante exacto, justificación de invertibilidad, Gauss y Gauss-Jordan y verificación; orden 1–6. |
 | Sistemas $`Ax = b`$ | Forma $`A\cdot X=B`$, solución única, infinitas soluciones o incompatibilidad; hasta 10 ecuaciones y 10 incógnitas. |
 | Determinantes | Cofactores hasta orden 6 y LU hasta orden 8, con comparación de eficiencia. |
 | Bisección | Intervalos, validaciones, errores e historial de iteraciones. |
@@ -35,10 +35,10 @@ y residuo. Las gráficas son orientativas y no demuestran continuidad ni converg
 Puedes copiar LaTeX, exportar CSV para hojas de cálculo en español e imprimir o guardar como PDF.
 En Matrices, «Usar resultado como A» permite encadenar operaciones como `2A+B` o `A+B+C` conservando fracciones exactas.
 
-La [versión 1.3.0](docs/notas-v1.3.0.md) añade gráficas en $`ℝ^2`$ en Vectores, Combinación lineal y
-Ecuaciones con dos incógnitas: flechas, descomposición punta-cola, rectas e intersecciones. Newton-Raphson muestra
-el porcentaje de zoom y reescala el eje vertical al enfocar la raíz. Las gráficas son orientativas y visibles al
-imprimir; se conservan los resultados matemáticos y las exportaciones LaTeX y CSV.
+La [versión 1.4.0](docs/notas-v1.4.0.md), a sugerencia de un alumno, muestra el determinante exacto y justifica
+la existencia de la inversa en el propio módulo Inversa, también en el procedimiento y la exportación LaTeX.
+Permite resolver completos los ejercicios 20–29 del banco final en un solo módulo. Conserva los resultados,
+los controles y las capacidades de [v1.3.0](docs/notas-v1.3.0.md).
 
 Conserva la cobertura de los ejercicios 50–64 incorporada en [v1.1.0](docs/notas-v1.1.0.md). Los cuatro métodos de raíces
 añaden condición de la raíz, orientación con «Recomendar método» y estimación del orden observado y la constante
