@@ -65,8 +65,9 @@ def _serializar(matriz):
 
 
 def matriz_latex(matriz):
+    # Las celdas serializadas ya fueron calculadas: pueden superar el límite de entrada.
     return r"\begin{pmatrix}" + r" \\ ".join(
-        " & ".join(format_latex_number(x) for x in fila) for fila in matriz) + r"\end{pmatrix}"
+        " & ".join(format_latex_number(Fraction(x)) for x in fila) for fila in matriz) + r"\end{pmatrix}"
 
 
 def evaluar_expresion(expresion, **entradas):

@@ -68,3 +68,11 @@ class TestExpresionesMatrices(unittest.TestCase):
         self.assertEqual(d["matriz_resultado"], [["1/3", "1/10"]])
         self.assertEqual(len(d["pasos"]), 2)
         self.assertEqual(set(d["matrices_entrada"]), {"A"})
+
+    def test_resultados_grandes_conservan_el_procedimiento_exportable(self):
+        numero = "9" * 64
+        estado, d = consultar(self.url, RUTA, {"A": [[numero]], "expresion": numero + "A"})
+        esperado = str(int(numero) ** 2)
+        self.assertEqual(estado, 200, d)
+        self.assertEqual(d["matriz_resultado"], [[esperado]])
+        self.assertIn(esperado, d["procedimiento"]["resultado"][0]["latex"])
