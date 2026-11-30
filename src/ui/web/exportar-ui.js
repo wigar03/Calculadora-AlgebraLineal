@@ -18,6 +18,7 @@
 .exp-trigger[aria-expanded="true"] .exp-chevron { transform: rotate(180deg); }
 .exp-status { font-size: .78rem; font-weight: 500; color: var(--accent-emerald, #39705a); white-space: nowrap; }
 .exp-status:empty { display: none; }
+.exp-initial-justification { display: none; }
 .exp-menu { position: absolute; top: calc(100% + .45rem); right: 0; z-index: 30; min-width: 270px; max-width: min(320px, calc(100vw - 2rem)); background: var(--notebook-paper, var(--bis-paper, #fbfaf6)); border: 1px solid var(--notebook-rule, var(--bis-rule, #d4d5cb)); border-radius: 6px; padding: .4rem; box-shadow: 0 10px 28px rgba(0,0,0,.14); }
 .exp-menu[hidden], .exp-item[hidden] { display: none !important; }
 .exp-item { display: flex; align-items: flex-start; gap: .75rem; width: 100%; min-height: 48px; padding: .55rem .7rem; border: 0; border-radius: 4px; background: transparent; color: var(--notebook-ink, var(--bis-ink, #292e2a)); text-align: left; font: inherit; cursor: pointer; }
@@ -148,16 +149,38 @@
     }
   }
 
+  function justificacionImpresion(moduloId, proc) {
+    const destinos = {"tab-biseccion":"bis-result", "tab-regla-falsa":"rf-result",
+      "tab-newton-raphson":"nr-result", "tab-secante":"sc-result"};
+    if (typeof document === "undefined" || !destinos[moduloId]) return;
+    const host = document.getElementById(destinos[moduloId]);
+    if (!host) return;
+    host.querySelector(".exp-initial-justification")?.remove();
+    const inicial = proc?.pasos?.[0];
+    if (inicial?.titulo !== "Justificación de los datos iniciales") return;
+    const bloque = crearEl(document, "div", "exp-initial-justification");
+    bloque.append(crearEl(document, "h4", "", inicial.titulo), crearEl(document, "p", "", inicial.texto));
+    for (const tex of inicial.latex || []) {
+      const formula = crearEl(document, "div");
+      if (typeof renderLatexElement === "function") renderLatexElement(formula, tex, false);
+      else formula.textContent = tex;
+      bloque.append(formula);
+    }
+    host.prepend(bloque);
+  }
+
   function registrar(moduloId, respuesta) {
     const proc = extraerProcedimiento(respuesta);
     if (proc) procedimientos.set(moduloId, proc);
     else procedimientos.delete(moduloId);
     sincronizar(moduloId);
+    justificacionImpresion(moduloId, proc);
   }
 
   function limpiar(moduloId) {
     procedimientos.delete(moduloId);
     sincronizar(moduloId);
+    justificacionImpresion(moduloId, null);
   }
 
   function montarModulo(doc, moduloId) {
