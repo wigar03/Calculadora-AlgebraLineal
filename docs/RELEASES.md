@@ -14,7 +14,7 @@
 | v1.2.0 | 2026-11-27 | **release estable publicada** (CI 46068086321 en verde) | propuestas de UX C-22…C-28 aprobadas (INC-034) |
 | v1.3.0 | 2026-11-27 | **release estable publicada** (CI 46071870459 en verde) | gráficas en R² y zoom de Newton (INC-035) |
 | v1.4.0 | 2026-11-30 | **release estable publicada** (CI 46530111571 en verde) | Inversa con determinante (INC-036) |
-| v1.5.0 | 2026-11-30 | release estable (pendiente de CI del tag) | Bisección por pasos y justificación de datos iniciales (INC-037) |
+| v1.5.0 | 2026-11-30 | **release estable publicada** (CI 46536415239 en verde) | Bisección por pasos y justificación de datos iniciales (INC-037) |
 
 ## v1.0.0-rc.2 — por qué y por qué con este número
 - **Motivo:** se completaron y verificaron tres módulos (analizador con notación del banco y diagnósticos, métodos
@@ -159,3 +159,7 @@ archivos adjuntos y estado `latest` sin cambios. Comprobado: 0 enlaces relativos
   con x³ − 4x − 9. API: solo la clave nueva `datos_iniciales`.
 - **Sigue sin firma digital y sin prueba en Excel.** **Notas:** `docs/notas-v1.5.0.md`.
 
+- **Publicación:** https://github.com/wigar03/Calculadora-AlgebraLineal/releases/tag/v1.5.0 (release normal, `latest`).
+  Etiqueta en cf3ad4d; CI de `main` (46535810717) y del tag (46536415239) en verde en Linux, Windows y `externos`.
+  SHA-256 verificadas tras la CI y tras la descarga pública; texto con `scripts/notas_release.py` (0 enlaces relativos).
+  El diagnóstico volvió a contar fórmulas distintas (341/341/345): sigue pendiente de investigar; no afecta al uso.
