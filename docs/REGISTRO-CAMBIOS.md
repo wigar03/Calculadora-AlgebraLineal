@@ -8,6 +8,7 @@ Registro cronológico de modificaciones, motivo, archivos y commits. Las version
 API nueva, C y expresión en la vista 03 con procedimiento y exportación comunes. Doce referencias independientes
 por HTTP, errores y límites, vista con datos reales y doce procedimientos añadidos a los corpus exportables.
 Golden intacto; escritorio/390 px claro/oscuro y PDF real. [Evidencia de INC-038](validacion/expresiones-inc038.md).
+Entrega: 570 pruebas Python sin fallos (cuatro omisiones externas), 151 Node en 25 archivos y Markdown sin problemas.
 
 ## 2026-11-30 — INC-037 (rama pendiente de revisión)
 `6d8a1ea`…`f77b5c0`: Bisección con gráfica previa y candidatos, cuatro pasos con estilos existentes, cancelación

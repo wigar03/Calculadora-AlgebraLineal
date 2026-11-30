@@ -46,9 +46,9 @@ base `b15106c` (faltan los controles de C). Con la implementación, las pruebas 
   `%TEMP%/orca-browser-screenshots/` (ec436b8c…, 2c5958f6…, e8930325…, b8e29b20…). No se publican artefactos.
 
 ## Batería de entrega
-- `python -m unittest discover tests -v`: resultado final registrado al entregar la rama.
+- `python -m unittest discover tests -v`: 570 pruebas en 59,598 s, sin fallos y con cuatro omisiones externas.
 - Todos los `tests/*.cjs` mediante `node --test`: 151 pruebas en 25 archivos, sin fallos.
-- `python scripts/verificar_markdown.py`: resultado final registrado al entregar la rama.
+- `python scripts/verificar_markdown.py`: 18 documentos públicos y 44 internos, cero problemas.
 - Golden (43 respuestas) intacto; `tests/validacion/golden/` y referencias independientes sin cambios.
 - Herramientas externas ausentes: pdflatex, LibreOffice (`soffice`) y Gnumeric (`ssconvert`); cuatro omisiones
   locales esperadas. La compilación LaTeX y la importación en esos programas quedan para la CI `externos`.

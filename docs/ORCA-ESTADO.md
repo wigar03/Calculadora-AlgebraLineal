@@ -39,6 +39,8 @@
 - Rama `wigar03/orca/expresiones-matrices`, base `b15106c`: C y expresión en la vista 03, motor exacto,
   ruta nueva y procedimiento completo exportable. Las doce expresiones de VI-55…VI-59 coinciden con SymPy por HTTP.
 - Golden intacto; prueba de la vista y exportaciones, navegador en escritorio/390 px claro/oscuro y PDF real.
+- Batería local: 570 pruebas Python sin fallos (cuatro omisiones externas), 151 Node en 25 archivos y Markdown
+  sin problemas. No se publica release desde esta rama.
 - Evidencia y límites: [validación de INC-038](validacion/expresiones-inc038.md). Falta revisión del integrador.
 
 ## Agentes (Run `run_e96b75f55a83`)
