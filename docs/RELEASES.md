@@ -13,6 +13,7 @@
 | v1.1.0 | 2026-11-27 | **release estable publicada** (CI 46053742806 en verde) | banco final 50-64, auditoría de coherencia, orden observado, condición y recomendación |
 | v1.2.0 | 2026-11-27 | **release estable publicada** (CI 46068086321 en verde) | propuestas de UX C-22…C-28 aprobadas (INC-034) |
 | v1.3.0 | 2026-11-27 | **release estable publicada** (CI 46071870459 en verde) | gráficas en R² y zoom de Newton (INC-035) |
+| v1.4.0 | 2026-11-30 | release estable (pendiente de CI del tag) | Inversa con determinante (INC-036) |
 
 ## v1.0.0-rc.2 — por qué y por qué con este número
 - **Motivo:** se completaron y verificaron tres módulos (analizador con notación del banco y diagnósticos, métodos
@@ -135,4 +136,11 @@ La auditoría visual en github.com detectó que, en las páginas de release, los
 resolvían desde la raíz del tag (404) y cada salto de línea se convertía en `<br>`. Se reescribió el texto de v1.0.0,
 v1.1.0, v1.2.0 y v1.3.0 con `scripts/notas_release.py` (enlaces absolutos al tag, un párrafo por línea); etiquetas,
 archivos adjuntos y estado `latest` sin cambios. Comprobado: 0 enlaces relativos, 0 `<br>`, enlaces con HTTP 200.
+
+## v1.4.0 — Inversa con determinante (INC-036)
+- **Motivo:** sugerencia de un alumno: los ejercicios 20-29 piden det(A) y A⁻¹ y justificar la inversa con el
+  determinante. Inversa da ahora el determinante exacto (Bareiss) para cualquier orden y la justificación, también si
+  es singular, y el paso «Determinante y existencia de la inversa» en el procedimiento y la exportación.
+- **Verificación del integrador:** det de Inversa igual a `referencias.json` en II-1…II-10; golden intacto.
+- **Sigue sin firma digital y sin prueba en Excel.** **Notas:** `docs/notas-v1.4.0.md`.
 
