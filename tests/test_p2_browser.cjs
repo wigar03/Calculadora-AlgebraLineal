@@ -144,6 +144,12 @@ test('navegador real: 11 módulos calculan y exportan, impresión emulada, móvi
       assert.ok(r.okLatex, `LaTeX incompleto en ${tab}`);
       if (['tab-biseccion','tab-regla-falsa','tab-newton-raphson','tab-secante'].includes(tab)) {
         assert.ok(r.latex.includes('Justificación de los datos iniciales'), tab);
+        const selector = '#'+tab+' .exp-initial-justification';
+        assert.equal(await cdp.evalJS(`getComputedStyle(document.querySelector('${selector}')).display`),'none');
+        await cdp.send('Emulation.setEmulatedMedia',{media:'print'});
+        const inicial = await cdp.evalJS(`({display:getComputedStyle(document.querySelector('${selector}')).display,text:document.querySelector('${selector}').textContent})`);
+        assert.equal(inicial.display,'block');assert.ok(inicial.text.includes('Justificación de los datos iniciales'));
+        await cdp.send('Emulation.setEmulatedMedia',{media:'screen'});
       }
       if (conCSV) assert.ok(r.bom && r.csv.includes(';') && r.csv.includes('\r\n') && r.file.endsWith('.csv'), `CSV inválido en ${tab}`);
     }
