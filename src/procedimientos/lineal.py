@@ -88,6 +88,12 @@ def adaptar_combinacion(respuesta, cuerpo):
 def adaptar_inversa(respuesta, cuerpo):
     p = _base(respuesta, "inversa", "Inversa de una matriz")
     p["entrada"] = [_item(r"[A \mid I]", _matriz_latex(respuesta["matriz_aumentada_inicial"]))]
+    if "determinante" in respuesta:
+        det = re.sub(r"^(-?)(\d+)/(\d+)$", r"\1\\frac{\2}{\3}", respuesta["determinante"])
+        condicion = r" \neq 0" if respuesta["es_invertible"] else ""
+        p["pasos"].insert(0, paso("Determinante y existencia de la inversa",
+                                  respuesta["justificacion_determinante"],
+                                  latex=[rf"\det(A) = {det}{condicion}"]))
     if respuesta["matriz_inversa"] is not None:
         p["resultado"] = [_item(r"A^{-1}", _matriz_latex(respuesta["matriz_inversa"]))]
     p["verificacion"] = list(respuesta["verificacion_A_por_Ainv"]) + list(respuesta["verificacion_Ainv_por_A"])

@@ -61,6 +61,7 @@ from src.core.arithmetic import (
     formatear_matriz,
 )
 from src.solver.gauss_solver import Step, clonar_matriz
+from src.matrices.determinante import determinante_bareiss
 from src.matrices.operaciones import (
     obtener_dimensiones_matriz,
     crear_matriz_identidad,
@@ -86,6 +87,8 @@ class ResultadoInversa:
         self.es_invertible: bool = False
         self.matriz_inversa: Optional[List[List[Fraction]]] = None
         self.metodo_utilizado: str = ""  # "gauss_jordan" o "gauss"
+        self.determinante: Fraction = Fraction(0)
+        self.justificacion_determinante: str = ""
         self.determinante_2x2: Optional[Fraction] = None
         self.formula_2x2_detalle: Optional[str] = None
         self.matriz_aumentada_inicial: List[List[Fraction]] = []
@@ -130,6 +133,12 @@ def calcular_inversa_matriz(
     resultado.orden_n = n
     resultado.matriz_A = clonar_matriz(A)
     resultado.metodo_utilizado = metodo.lower()
+    resultado.determinante = determinante_bareiss(A)
+    det_texto = str(resultado.determinante).replace("-", "−")
+    resultado.justificacion_determinante = (
+        f"det(A) = {det_texto} ≠ 0, por tanto A es invertible"
+        if resultado.determinante else "det(A) = 0, por tanto A no tiene inversa"
+    )
     
     # Análisis específico para matrices 2 x 2 (Fórmula del determinante del Teorema)
     if n == 2:

@@ -650,6 +650,8 @@ class AlgebraLinearHandler(SimpleHTTPRequestHandler):
             "orden_n": res.orden_n,
             "es_invertible": res.es_invertible,
             "metodo_utilizado": res.metodo_utilizado,
+            "determinante": serialize_fraction_or_str(res.determinante),
+            "justificacion_determinante": res.justificacion_determinante,
             "matriz_inversa": [[serialize_fraction_or_str(x) for x in row] for row in res.matriz_inversa] if res.matriz_inversa else None,
             "matriz_formateada": formatear_matriz(res.matriz_inversa) if res.matriz_inversa else "",
             "determinante_2x2": serialize_fraction_or_str(res.determinante_2x2) if res.determinante_2x2 is not None else None,
