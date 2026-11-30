@@ -155,6 +155,13 @@ La CI de Linux falló una vez con `BrokenPipe`: ante un cuerpo mayor de 256 KB e
 leerlo, y el cliente que aún enviaba recibía un cierre abrupto en lugar del mensaje del límite (reproducido también
 en Windows). Ahora se lee y descarta hasta 4 MiB antes de responder; prueba `tests/test_cuerpo_excesivo.py`.
 
+### INC-037 · 2026-11-30 · UX · APROBADA POR EL PROPIETARIO (opción B y complemento)
+Sugerencia de un estudiante: ver la gráfica antes de elegir los valores iniciales y poder justificar ante el profesor
+de dónde salen. Regla falsa, Newton-Raphson y Secante ya grafican antes; Bisección solo graficaba tras resolver.
+Aprobado: (B) reorganizar Bisección en pasos como Regla falsa (función y gráfica con intervalos candidatos, intervalo,
+parámetros, resolver) y (complemento) un paso de justificación de los datos iniciales en el procedimiento y la
+exportación de los cuatro métodos (signos de f(a) y f(b); f(x₀) y f′(x₀); f(x₀) y f(x₁)).
+
 ### INC-035 · 2026-11-27 · UX · APROBADA POR EL PROPIETARIO (aplazados de INC-034)
 Aprobados los puntos aplazados de la auditoría: C-28b, gráficas en $`\mathbb{R}^2`$ en Vectores, Combinación lineal y
 Sistemas (solo cuando la dimensión es 2), y el resto de C-23 en Newton-Raphson: indicador de porcentaje de zoom y
