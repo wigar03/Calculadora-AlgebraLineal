@@ -1087,6 +1087,78 @@ function cargarEjemploMatrices(tipo) {
   }
 }
 
+async function calcularExpresionMatrices() {
+  restablecerResultadoLineal("mat", "matrices");
+  const resultBox = document.getElementById("mat-result-content");
+  const badge = document.getElementById("mat-badge-status");
+  const boton = document.getElementById("mat-calcular-expresion");
+  const expresion = document.getElementById("mat-expresion").value;
+  const cuerpo = { expresion }, vacias = [];
+  for (const [nombre, f, c] of [["A", "m", "n"], ["B", "r", "r_col"], ["C", "r", "r_col"]]) {
+    if (!expresion.includes(nombre)) continue;
+    const prefijo = nombre.toLowerCase();
+    const filas = parseInt(document.getElementById(`mat-${prefijo}-${f}`).value, 10);
+    const cols = parseInt(document.getElementById(`mat-${prefijo}-${c}`).value, 10);
+    const blancas = [];
+    const matriz = obtenerMatrizValores(prefijo, filas, cols, blancas);
+    cuerpo[nombre] = blancas.length === filas * cols ? [] : matriz;
+    if (cuerpo[nombre].length) vacias.push(...blancas);
+  }
+  boton.disabled = true;
+  badge.innerText = "Calculando…";
+  try {
+    const res = await fetch("/api/matrices/expresion", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "No se pudo calcular la expresión.");
+    resultBox.innerHTML = "";
+    const resultado = document.createElement("div");
+    resultado.className = "latex-display-box";
+    renderLatexElement(resultado, `${data.expresion_latex} = ${matrixToLatex(data.matriz_resultado)}`);
+    resultBox.appendChild(resultado);
+    for (const paso of data.pasos) {
+      const item = document.createElement("div");
+      item.className = "step-item";
+      const titulo = document.createElement("h4");
+      titulo.textContent = paso.titulo;
+      item.appendChild(titulo);
+      const texto = document.createElement("p");
+      texto.textContent = paso.texto;
+      item.appendChild(texto);
+      for (const formula of paso.latex) {
+        const detalle = document.createElement("div");
+        detalle.className = "latex-display-box";
+        renderLatexElement(detalle, formula);
+        item.appendChild(detalle);
+      }
+      const matriz = document.createElement("div");
+      matriz.className = "latex-display-box";
+      renderLatexElement(matriz, matrixToLatex(paso.matriz));
+      item.appendChild(matriz);
+      resultBox.appendChild(item);
+    }
+    for (const mensaje of data.verificacion) {
+      const texto = document.createElement("p");
+      texto.className = "result-explanation";
+      texto.textContent = mensaje;
+      resultBox.appendChild(texto);
+    }
+    resultadoMatrizReutilizable = data.matriz_resultado.map(fila => fila.slice());
+    document.getElementById("mat-usar-resultado").hidden = false;
+    window.ExportarUI?.registrar("tab-matrices", data);
+    badge.className = "badge badge-success";
+    badge.innerText = "Completado";
+  } catch (err) {
+    badge.className = "badge badge-error";
+    badge.innerText = "Error";
+    mostrarErrorResultado(resultBox, "Error en la expresión:", err.message);
+  } finally {
+    boton.disabled = false;
+    mostrarAvisoCasillasVacias(resultBox, vacias);
+  }
+}
+
 async function operarMatrices(operacion) {
   restablecerResultadoLineal("mat", "matrices");
   const m = parseInt(document.getElementById("mat-a-m").value, 10);
