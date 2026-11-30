@@ -6,6 +6,13 @@ Tolerancias: lineales y matrices, igualdad exacta de fracciones; raíces, |x −
 Estados: **VALIDADO** (motor + vía de la página + revisión del integrador), **MOTOR OK** (la API coincide, pero falta
 la validación completa por la vía del usuario o del procedimiento), **FALLA**, **INCOMPLETO** (fuente).
 
+## 2026-11-30 — Regresión de INC-037 (pendiente de revisión independiente)
+La batería de validación existente y el golden pasan sin modificaciones. III-1 se recorrió mediante gráfica,
+candidato y resolución en escritorio/390 px claro/oscuro: `2.7065281867980957`, frente a la referencia
+`2.70652795449793495272020686559`, con diferencia menor que `1e-6`. Se verificó la justificación inicial de los
+cuatro métodos en LaTeX y PDF; [evidencia de INC-037](validacion/biseccion-inc037.md).
+No se cambia el estado de ejercicios ni se amplía el banco; falta la revisión del integrador de esta rama.
+
 ## Línea base — `main` 7a241ad (2026-11-23, sonda HTTP del integrador)
 | Bloque | Resultado | Notas |
 |---|---|---|

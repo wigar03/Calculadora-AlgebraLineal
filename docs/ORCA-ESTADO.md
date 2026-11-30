@@ -1,6 +1,6 @@
 # Estado operativo de Orca
 
-Última actualización: 2026-11-27, tras publicar v1.3.0 (integrador: Claude Business, Opus 5.5).
+Última actualización: 2026-11-30; v1.3.0 sigue publicada, INC-037 pendiente de revisión en su rama.
 
 ## Resumen para el propietario
 - **Versión estable publicada:** v1.3.0 (`latest`), con setup, portable y `SHA256SUMS.txt` verificados tras la CI y
@@ -27,6 +27,13 @@
 - II-1…II-10: ambos métodos coinciden con las referencias independientes; también singular, 1×1 y 2×2 racional.
 - Batería local: 562 pruebas Python OK (4 omisiones por herramientas externas), 144 pruebas Node en 23 archivos
   OK y verificación Markdown sin problemas. Golden intacto; revisado e integrado por el integrador.
+
+## 2026-11-30 — Bisección por pasos y justificación inicial (INC-037, pendiente de integrar)
+- Rama `wigar03/orca/biseccion-pasos`, base `abe31db`: gráfica previa, candidatos y cuatro tarjetas existentes;
+  justificación de datos iniciales en los cuatro procedimientos numéricos y sus exportaciones LaTeX/impresión PDF.
+- 565 pruebas Python OK (4 omisiones externas), 148 Node en 24 archivos OK, Markdown sin problemas; golden intacto.
+- Ejercicio III-1 recorrido en escritorio y 390 px, claro/oscuro, con error menor que `1e-6`; cuatro PDF reales.
+- Evidencia y commits: [validación de INC-037](validacion/biseccion-inc037.md). Falta revisión del integrador.
 
 ## Agentes (Run `run_e96b75f55a83`)
 | Agente | Cuenta / modelo | Área |

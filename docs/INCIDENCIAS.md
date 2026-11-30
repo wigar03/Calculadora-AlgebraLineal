@@ -161,6 +161,10 @@ de dónde salen. Regla falsa, Newton-Raphson y Secante ya grafican antes; Bisecc
 Aprobado: (B) reorganizar Bisección en pasos como Regla falsa (función y gráfica con intervalos candidatos, intervalo,
 parámetros, resolver) y (complemento) un paso de justificación de los datos iniciales en el procedimiento y la
 exportación de los cuatro métodos (signos de f(a) y f(b); f(x₀) y f′(x₀); f(x₀) y f(x₁)).
+Implementado en `wigar03/orca/biseccion-pasos`, pendiente de revisión independiente del integrador.
+Evidencia: [validación de INC-037](validacion/biseccion-inc037.md): 565 pruebas Python (4 omisiones externas),
+148 pruebas Node, flujo III-1 en escritorio/390 px claro/oscuro y generación de PDF de los cuatro métodos.
+Golden y `tests/test_validacion_*.py` intactos; no hay release publicada desde esta rama.
 
 ### INC-035 · 2026-11-27 · UX · APROBADA POR EL PROPIETARIO (aplazados de INC-034)
 Aprobados los puntos aplazados de la auditoría: C-28b, gráficas en $`\mathbb{R}^2`$ en Vectores, Combinación lineal y

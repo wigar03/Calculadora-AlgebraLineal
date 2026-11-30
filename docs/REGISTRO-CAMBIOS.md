@@ -3,6 +3,12 @@
 Registro cronológico de modificaciones, motivo, archivos y commits. Las versiones publicadas están en
 `CHANGELOG.md` y `docs/RELEASES.md`.
 
+## 2026-11-30 — INC-037 (rama pendiente de revisión)
+`6d8a1ea`…`f77b5c0`: Bisección con gráfica previa y candidatos, cuatro pasos con estilos existentes, cancelación
+de solicitudes obsoletas y justificación inicial de Bisección/Regla falsa/Newton/Secante en procedimiento y LaTeX/PDF.
+565 pruebas Python OK (4 omisiones externas), 148 Node en 24 archivos OK; golden y validación existentes intactos.
+Evidencia, límites de la prueba y commits: [validación de INC-037](validacion/biseccion-inc037.md).
+
 ## 2026-11-23
 | Commit | Motivo | Archivos |
 |---|---|---|
