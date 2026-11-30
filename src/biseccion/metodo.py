@@ -45,6 +45,7 @@ def resolver_biseccion(funcion, a, b, tolerancia=0.0001,
     inicial = [a, b]
     fa, fb = f(a), f(b)
     validar_continuidad(f, a, b)
+    datos_iniciales = {"fa": fa, "fb": fb, "continua": True}
     pasos = []
 
     def resultado(c, fc, motivo, convergio, cota):
@@ -58,6 +59,7 @@ def resolver_biseccion(funcion, a, b, tolerancia=0.0001,
                 motivo, convergio = "no_certificada", False
         return {
             "funcion": f.texto, "intervalo_inicial": inicial,
+            "datos_iniciales": datos_iniciales,
             "intervalo_final": [a, b], "raiz": c, "f_raiz": fc,
             "residuo": abs(fc), "cota_error": cota,
             "criterio": criterio, "tolerancia": tolerancia,

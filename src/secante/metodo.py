@@ -24,6 +24,7 @@ def resolver_secante(funcion, x0, x1, tolerancia=1e-6, max_iteraciones=50, crite
     if criterio not in ("absoluto", "relativo", "residuo"):
         raise ValueError("Use el criterio absoluto, relativo o residuo.")
     fa, fb = f(a), f(b)
+    datos_iniciales = {"fa": fa, "fb": fb}
     pasos = []
     avisos = []
     ea = er = None
@@ -40,6 +41,7 @@ def resolver_secante(funcion, x0, x1, tolerancia=1e-6, max_iteraciones=50, crite
         valores = {"absoluto": ea, "relativo": er, "residuo": abs(fb)}
         clases = {k: clasificar(v, tol) for k, v in valores.items()}
         return {"funcion": f.texto, "funcion_latex": f.latex(), "iniciales": iniciales,
+                "datos_iniciales": datos_iniciales,
                 "raiz": b, "f_raiz": fb, "residuo": abs(fb), "error_absoluto": ea,
                 "condicion": condicion, "verificacion": verificar_raiz(f, b, tol),
                 "certificacion": cert,

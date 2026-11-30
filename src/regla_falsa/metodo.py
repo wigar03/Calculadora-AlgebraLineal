@@ -111,6 +111,7 @@ def resolver_regla_falsa(funcion, xl, xu, tolerancia=0.0001, max_iteraciones=100
     previa = validar_intervalo(f, xl, xu)
     xl, xu, f_xl, f_xu = previa["xl"], previa["xu"], previa["f_xl"], previa["f_xu"]
     validar_continuidad(f, xl, xu)
+    datos_iniciales = {"fa": f_xl, "fb": f_xu, "continua": True}
     inicial = [xl, xu]
     escala_residuo = max(1., min(abs(f_xl), abs(f_xu)))
     pasos = []
@@ -152,6 +153,7 @@ def resolver_regla_falsa(funcion, xl, xu, tolerancia=0.0001, max_iteraciones=100
             estancamiento = {"extremo": racha["extremo_mayor"], "iteraciones": racha["mayor"]}
         return {
             "funcion": f.texto, "intervalo_inicial": inicial,
+            "datos_iniciales": datos_iniciales,
             "intervalo_final": [xl, xu], "raiz": xr, "f_raiz": f_xr,
             "residuo": abs(f_xr), "error_relativo": error,
             "error_absoluto": pasos[-1]["error_absoluto"] if pasos else None,
