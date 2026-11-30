@@ -2,7 +2,7 @@
 const {test} = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), vm = require('node:vm');
 const web = 'src/ui/web/';
-function entorno() {
+function entorno(interceptar) {
   const nodes = new Map(), ready = [], consultas = [], registrados = [];
   function nodo(tag = 'div') {
     return {tagName:tag, children:[], attrs:{}, style:{}, handlers:{}, dataset:{}, value:'',
@@ -27,7 +27,9 @@ function entorno() {
       ExportarUI:{limpiar(){},registrar:(_,d)=>registrados.push(d)}},
     renderMixedLatex:(n,t)=>n.textContent=t,renderLatexElement:(n,t)=>n.textContent=t,
     setTimeout(){},clearTimeout(){},
-    fetch:async(url,opts)=>{consultas.push([url,JSON.parse(opts.body)]); return {ok:true,json:async()=>
+    fetch:async(url,opts)=>{consultas.push([url,JSON.parse(opts.body)]);
+      const espera=interceptar?.(url,opts); if(espera) return espera;
+      return {ok:true,json:async()=>
       url.endsWith('/muestrear')?{grafica:puntos}:url.endsWith('/analizar')?
         {intervalos:[{xl:2,xu:3,f_xl:-9,f_xu:6}],continuidad:{continua:true}}:
         {funcion:'x^3-4*x-9',intervalo_inicial:[2,3],intervalo_final:[2.7,2.8],raiz:2.7065,
@@ -58,4 +60,33 @@ test('INC-037: cuatro tarjetas y controles accesibles reutilizan el patrón de R
   for(let i=1;i<=4;i++) assert.match(bis,new RegExp(`id="bis-card-${i}" class="card rf-card"`));
   for(const id of ['bis-graficar','bis-graph-a','bis-graph-b','bis-candidates','bis-form','bis-result'])
     assert.ok(bis.includes(`id="${id}"`),id);
+});
+test('INC-037: limpiar durante el muestreo descarta las respuestas anteriores',async()=>{
+  const pendientes=[];
+  const {el}=entorno((url,opts)=>new Promise(resolve=>pendientes.push({url,opts,resolve})));
+  const dibujando=el('bis-graficar').emitir('click');
+  assert.equal(pendientes.length,2);
+  await el('bis-clear').emitir('click');
+  for(const p of pendientes){
+    assert.equal(p.opts.signal.aborted,true);
+    p.resolve({ok:true,json:async()=>p.url.endsWith('/muestrear')?
+      {grafica:[{x:2,y:-9},{x:3,y:6}]}:{intervalos:[{xl:2,xu:3,f_xl:-9,f_xu:6}]}});
+  }
+  await dibujando;
+  assert.equal(el('bis-plot').hidden,true);
+  assert.equal(el('bis-card-2').hidden,true);
+  assert.equal(el('bis-candidates').children.length,0);
+  assert.equal(el('bis-graph-status').textContent,'Pendiente');
+  assert.equal(el('bis-graficar').disabled,false);
+});
+test('INC-037: cambiar la función invalida candidatos y editar parámetros conserva la gráfica',async()=>{
+  const {el}=entorno();await el('bis-graficar').emitir('click');
+  const form=el('bis-form');
+  await form.emitir('input',{target:form.elements.tolerancia});
+  assert.equal(el('bis-plot').hidden,false);
+  assert.equal(el('bis-candidates').children.length,1);
+  await form.emitir('input',{target:form.elements.funcion});
+  assert.equal(el('bis-plot').hidden,true);
+  assert.equal(el('bis-candidates').children.length,0);
+  assert.equal(el('bis-card-2').hidden,true);
 });
