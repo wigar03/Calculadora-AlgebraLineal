@@ -121,6 +121,10 @@ def _justificacion(res, metodo):
         texto = "Uno de los puntos iniciales ya es una raíz; no se requieren iteraciones."
     elif fa == fb:
         texto = "Las evaluaciones iniciales son iguales; el denominador de la secante es cero. Elija otros puntos."
+    elif not math.isfinite(fb - fa):
+        texto = "La diferencia de evaluaciones iniciales desborda la precisión numérica; revise los puntos o la escala de la función."
+    elif abs(fb - fa) < 1e-12 * max(abs(fa), abs(fb)):
+        texto = "El denominador inicial de la secante es casi nulo frente a las evaluaciones; puede producir pasos excesivos. Revise los puntos."
     else:
         texto = "Los puntos son distintos y sus evaluaciones difieren: se puede trazar la primera secante. La convergencia no está garantizada."
         tex.append(r"f(x_1)-f(x_0) \ne 0")

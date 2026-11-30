@@ -7,6 +7,19 @@ from tests.test_exportacion_modulos import ejecutar_node
 
 
 class TestJustificacionInicial(unittest.TestCase):
+    def test_justificacion_no_inventa_hipotesis_ni_multiplica_signos(self):
+        from src.procedimientos.numerico import _justificacion
+        for fa, fb, esperado in [(1.0, 2.0, "No hay cambio"), (None, None, "no conserva"),
+                                 (-1e-300, 1e-300, "existe al menos"),
+                                 (-1e300, 1e300, "existe al menos")]:
+            res = {"intervalo_inicial": [0, 1], "datos_iniciales": {"fa": fa, "fb": fb, "continua": True}}
+            p = _justificacion(res, "biseccion")[0]
+            self.assertIn(esperado, p["texto"])
+            self.assertEqual(any(r"\exists" in t for t in p["latex"]), fa is not None and fa < 0)
+        for fa, fb, esperado in [(-1e308, 1e308, "desborda"), (1.0, 1.00000000000001, "casi nulo")]:
+            res = {"iniciales": [0, 1], "datos_iniciales": {"fa": fa, "fb": fb}}
+            self.assertIn(esperado, _justificacion(res, "secante")[0]["texto"])
+
     def test_cuatro_metodos_y_exportacion(self):
         casos = [
             ("biseccion", {"a": 2, "b": 3}, [-9.0, 6.0]),
