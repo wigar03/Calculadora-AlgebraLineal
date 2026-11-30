@@ -632,7 +632,16 @@
     const graphA = document.getElementById("bis-graph-a"), graphB = document.getElementById("bis-graph-b");
     const graphEstado = document.getElementById("bis-graph-status"), candidatos = document.getElementById("bis-candidates");
     const candidatosAyuda = document.getElementById("bis-candidates-help");
-    let graficaPrevia = null, graphControl = null, graphVersion = 0;
+    let graficaPrevia = null, graphControl = null, graphVersion = 0, resultadoEnGrafica = false;
+    function invalidarGrafica() {
+      graphVersion++; graphControl?.abort(); graphControl = null;
+      graficaPrevia = null; resultadoEnGrafica = false;
+      candidatos.replaceChildren(); candidatosAyuda.textContent = "";
+      graphEstado.className = "badge"; graphEstado.textContent = "Pendiente";
+      graficarBoton.disabled = false;
+      for (const n of [2,3,4]) document.getElementById(`bis-card-${n}`).hidden = true;
+      activarPaso(1);
+    }
     function activarPaso(numero) {
       document.querySelectorAll("[data-bis-step]").forEach(n => {
         const paso = Number(n.dataset.bisStep);
@@ -649,6 +658,7 @@
     }));
     async function graficar() {
       if ([form.elements.funcion, graphA, graphB].some(n => n.reportValidity?.() === false)) return;
+      invalidarGrafica();
       limpiarResultado("Grafique y elija un intervalo para resolver.");
       graphControl?.abort(); graphControl = new AbortController();
       const turno = ++graphVersion;
@@ -758,32 +768,41 @@
       document.getElementById("bis-tolerance-label").textContent = form.elements.criterio.value === "relativo" ? "Tolerancia (%)" : "Tolerancia";
     }
 
-    function limpiarResultado(mensaje = "Ingrese la función y un intervalo para calcular su raíz aproximada.") {
+    function limpiarResultado(mensaje = "Grafique la función y elija un intervalo para calcular su raíz aproximada.", conservarGrafica = false) {
       window.ExportarUI?.limpiar("tab-biseccion");
       version++;
       controlador?.abort();
       controlador = null;
-      if (controladorGraficaActual) {
-        controladorGraficaActual.destruir();
-        controladorGraficaActual = null;
+      if (!conservarGrafica || !graficaPrevia) {
+        controladorGraficaActual?.destruir(); controladorGraficaActual = null;
+        const controles = document.getElementById("bis-graph-controls");
+        if (controles) controles.hidden = true;
+        grafica.replaceChildren(); grafica.hidden = true;
+      } else if (resultadoEnGrafica) {
+        dibujarGrafica(grafica, graficaPrevia);
       }
-      const controles = document.getElementById("bis-graph-controls");
-      if (controles) controles.hidden = true;
+      resultadoEnGrafica = false;
       boton.disabled = false;
       form.setAttribute("aria-busy", "false");
       estado.className = "badge";
       estado.textContent = "Pendiente";
       resultado.replaceChildren(crear("p", mensaje, "placeholder-text"));
-      grafica.replaceChildren();
-      grafica.hidden = true;
       tabla.replaceChildren();
       tarjetaTabla.hidden = true;
     }
 
-    form.addEventListener("input", () => { limpiarResultado("Parámetros modificados. Calcule para actualizar el resultado."); ayuda(); });
+    form.addEventListener("input", evento => {
+      const cambioFuncion = [form.elements.funcion, graphA, graphB].includes(evento.target);
+      if (cambioFuncion) invalidarGrafica();
+      limpiarResultado(cambioFuncion ? "Función o rango modificados. Vuelva a graficar."
+        : "Parámetros modificados. Calcule para actualizar el resultado.", !cambioFuncion);
+      if (!cambioFuncion && graficaPrevia) activarPaso([form.elements.a, form.elements.b].includes(evento.target) ? 2 : 3);
+      ayuda();
+    });
     form.elements.funcion.addEventListener("input", actualizarPreview);
     document.getElementById("bis-clear").addEventListener("click", () => {
       revisionConsejo++; consejo.replaceChildren();
+      invalidarGrafica();
       form.reset();
       for (const nombre of ["funcion", "a", "b"]) form.elements[nombre].value = "";
       limpiarResultado();
@@ -794,16 +813,21 @@
     document.querySelectorAll("[data-bis-example]").forEach(botonEjemplo => {
       botonEjemplo.addEventListener("click", () => {
         revisionConsejo++; consejo.replaceChildren();
+        invalidarGrafica();
         for (const [nombre, valor] of Object.entries(EJEMPLOS[botonEjemplo.dataset.bisExample])) form.elements[nombre].value = valor;
+        graphA.value = form.elements.a.value; graphB.value = form.elements.b.value;
         form.elements.max_iteraciones.value = "100";
-        limpiarResultado("Ejemplo cargado. Presione Calcular raíz por bisección.");
+        limpiarResultado("Ejemplo cargado. Grafique la función antes de resolver.");
         ayuda();
         actualizarPreview();
       });
     });
     form.addEventListener("submit", async evento => {
       evento.preventDefault();
-      limpiarResultado("Calculando iteraciones…");
+      if (!graficaPrevia) { await graficar(); return; }
+      if (["funcion", "a", "b", "tolerancia", "max_iteraciones"].some(k => form.elements[k].reportValidity?.() === false)) return;
+      limpiarResultado("Calculando iteraciones…", true);
+      activarPaso(4);
       const actual = version;
       controlador = new AbortController();
       boton.disabled = true;
@@ -821,6 +845,7 @@
         estado.className = `badge ${datos.convergio ? "badge-success" : "badge-warning"}`;
         estado.textContent = datos.convergio ? "Cálculo completado" : "Tolerancia no alcanzada";
         renderizarResultado(resultado, datos);
+        resultadoEnGrafica = true;
         dibujarGrafica(grafica, datos);
         if (datos.pasos.length) {
           renderizarTabla(tabla, datos);
