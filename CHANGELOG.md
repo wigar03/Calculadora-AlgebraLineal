@@ -1,5 +1,23 @@
 # Historial de versiones
 
+## 1.6.0
+
+A sugerencia de un alumno, Operaciones con matrices permite escribir una expresión completa con A, B y C
+y obtener el procedimiento y el resultado exacto en una sola respuesta.
+
+- Añade la matriz C y el campo «Expresión» para combinaciones con escalares, como `A+B+C`, `2A+B`,
+  `A−3B` y `1/2A−C`, con enteros, decimales o fracciones.
+- Desarrolla primero los productos por escalar y después las sumas o restas elemento a elemento,
+  en el orden de la expresión; el procedimiento y el resultado son exportables en LaTeX, CSV y PDF.
+- Cada expresión de los ejercicios 55–59 del banco final se resuelve en un solo cálculo.
+- Informa con claridad si una matriz está vacía, las dimensiones son distintas o se intenta un producto
+  de matrices en la expresión; para este último se utiliza el botón «Multiplicar».
+- Conserva «Usar resultado como A» y los botones existentes de suma, resta, escalar, producto y transpuesta.
+- Límites de v1.5.0 conservados: ejercicios 46 y 49 incompletos, ejecutables sin firma digital
+  que Windows puede bloquear según sus políticas y Excel no verificado directamente.
+
+Consulta las instrucciones de uso y los límites en las [notas de v1.6.0](docs/notas-v1.6.0.md).
+
 ## 1.5.0
 
 A sugerencia de un estudiante, Bisección permite explorar la gráfica antes de elegir el intervalo,
