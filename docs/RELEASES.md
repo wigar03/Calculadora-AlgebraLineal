@@ -15,7 +15,7 @@
 | v1.3.0 | 2026-11-27 | **release estable publicada** (CI 46071870459 en verde) | gráficas en R² y zoom de Newton (INC-035) |
 | v1.4.0 | 2026-11-30 | **release estable publicada** (CI 46530111571 en verde) | Inversa con determinante (INC-036) |
 | v1.5.0 | 2026-11-30 | **release estable publicada** (CI 46536415239 en verde) | Bisección por pasos y justificación de datos iniciales (INC-037) |
-| v1.6.0 | 2026-11-30 | release estable (pendiente de CI del tag) | expresiones con matrices A, B y C (INC-038) |
+| v1.6.0 | 2026-11-30 | **release estable publicada** (CI 46542565439 en verde) | expresiones con matrices A, B y C (INC-038) |
 
 ## v1.0.0-rc.2 — por qué y por qué con este número
 - **Motivo:** se completaron y verificaron tres módulos (analizador con notación del banco y diagnósticos, métodos
@@ -172,3 +172,6 @@ archivos adjuntos y estado `latest` sin cambios. Comprobado: 0 enlaces relativos
   dimensiones, producto, sintaxis) comprobados; analizador sin `eval`; golden intacto.
 - **Sigue sin firma digital y sin prueba en Excel.** **Notas:** `docs/notas-v1.6.0.md`.
 
+- **Publicación:** https://github.com/wigar03/Calculadora-AlgebraLineal/releases/tag/v1.6.0 (release normal, `latest`).
+  Etiqueta en 0dea7e9; CI de `main` (46542066236) y del tag (46542565439) en verde en Linux, Windows y `externos`
+  (pdflatex compila también las 12 expresiones). SHA-256 verificadas tras la CI y tras la descarga pública.
