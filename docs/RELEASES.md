@@ -15,6 +15,7 @@
 | v1.3.0 | 2026-11-27 | **release estable publicada** (CI 46071870459 en verde) | gráficas en R² y zoom de Newton (INC-035) |
 | v1.4.0 | 2026-11-30 | **release estable publicada** (CI 46530111571 en verde) | Inversa con determinante (INC-036) |
 | v1.5.0 | 2026-11-30 | **release estable publicada** (CI 46536415239 en verde) | Bisección por pasos y justificación de datos iniciales (INC-037) |
+| v1.6.0 | 2026-11-30 | release estable (pendiente de CI del tag) | expresiones con matrices A, B y C (INC-038) |
 
 ## v1.0.0-rc.2 — por qué y por qué con este número
 - **Motivo:** se completaron y verificaron tres módulos (analizador con notación del banco y diagnósticos, métodos
@@ -163,3 +164,11 @@ archivos adjuntos y estado `latest` sin cambios. Comprobado: 0 enlaces relativos
   Etiqueta en cf3ad4d; CI de `main` (46535810717) y del tag (46536415239) en verde en Linux, Windows y `externos`.
   SHA-256 verificadas tras la CI y tras la descarga pública; texto con `scripts/notas_release.py` (0 enlaces relativos).
   El diagnóstico volvió a contar fórmulas distintas (341/341/345): sigue pendiente de investigar; no afecta al uso.
+
+## v1.6.0 — expresiones con matrices A, B y C (INC-038)
+- **Motivo:** sugerencia de un alumno: matriz C y campo «Expresión» (A+B+C, 2A+B, A−3B, 1/2A−C) con procedimiento
+  completo y resultado exacto en una sola respuesta, exportable; ejercicios 55-59 en un solo cálculo.
+- **Verificación del integrador:** 12/12 expresiones iguales a `referencias_final.json`; errores (matriz vacía,
+  dimensiones, producto, sintaxis) comprobados; analizador sin `eval`; golden intacto.
+- **Sigue sin firma digital y sin prueba en Excel.** **Notas:** `docs/notas-v1.6.0.md`.
+
