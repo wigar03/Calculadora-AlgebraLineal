@@ -18,7 +18,7 @@ La misma interfaz funciona en el navegador y en una aplicación de escritorio.
 |---|---|
 | Vectores | Suma, resta, escalar y producto punto; dimensión $`n`$: $`1 \le n \le 20`$. |
 | Combinación lineal | Pertenencia e independencia mediante rangos, relación, despeje y verificación algebraica; hasta 10 vectores de dimensión 15. |
-| Matrices | Suma, resta, escalar, producto y transpuesta; hasta 8 filas y 8 columnas. |
+| Matrices | Expresiones con escalares de A, B y C; suma, resta, escalar, producto y transpuesta; hasta 8 filas y 8 columnas. |
 | Inversa | Determinante exacto, justificación de invertibilidad, Gauss y Gauss-Jordan y verificación; orden 1–6. |
 | Sistemas $`Ax = b`$ | Forma $`A\cdot X=B`$, solución única, infinitas soluciones o incompatibilidad; hasta 10 ecuaciones y 10 incógnitas. |
 | Determinantes | Cofactores hasta orden 6 y LU hasta orden 8, con comparación de eficiencia. |
@@ -33,9 +33,13 @@ racionales. Los métodos numéricos trabajan en punto flotante y muestran errore
 y residuo. Las gráficas son orientativas y no demuestran continuidad ni convergencia.
 
 Puedes copiar LaTeX, exportar CSV para hojas de cálculo en español e imprimir o guardar como PDF.
-En Matrices, «Usar resultado como A» permite encadenar operaciones como `2A+B` o `A+B+C` conservando fracciones exactas.
+La [versión 1.6.0](docs/notas-v1.6.0.md), a sugerencia de un alumno, añade la matriz C y el campo «Expresión»
+en Operaciones con matrices: escribe `A+B+C`, `2A+B`, `A−3B` o `1/2A−C` para obtener el procedimiento completo
+y el resultado exacto en una sola respuesta, exportable en LaTeX, CSV y PDF. Cada expresión de los ejercicios
+55–59 se resuelve en un solo cálculo. Se conservan «Usar resultado como A» y los botones existentes;
+para productos de matrices se utiliza «Multiplicar».
 
-La [versión 1.5.0](docs/notas-v1.5.0.md), a sugerencia de un estudiante, organiza Bisección por pasos:
+Desde [v1.5.0](docs/notas-v1.5.0.md), Bisección se organiza por pasos:
 función y gráfica con candidatos, intervalo, parámetros y resolución. Regla falsa, Newton-Raphson y Secante
 ya graficaban antes de pedir los valores iniciales. Los cuatro métodos incorporan «Justificación de los datos
 iniciales» al comienzo del procedimiento, la exportación LaTeX y la impresión, sin cambiar los resultados.

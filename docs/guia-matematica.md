@@ -127,7 +127,29 @@ El vector $`b`$ **no es combinación lineal** de los vectores de $`S`$ si el ran
 ### Módulo 3: Operaciones Matriciales Básicas
 
 Cada matriz de entrada admite hasta 8 filas y 8 columnas, con al menos una de cada una.
-Para expresiones compuestas como `2A+B` o `A+B+C`, calcule una operación, pulse «Usar resultado como A» y continúe con la siguiente; se conservan las fracciones exactas y los valores de B y del escalar.
+
+**Expresiones con A, B y C.** A sugerencia de un alumno, [v1.6.0](notas-v1.6.0.md) añade la matriz C y el campo
+**Expresión** para calcular una combinación completa con escalares en una sola respuesta:
+
+1. Ajuste los tamaños e introduzca los elementos de las matrices que utilizará. Para sumar o restar,
+   las matrices usadas deben tener las mismas dimensiones.
+2. Escriba una expresión como `A+B+C`, `2A+B`, `A−3B` o `1/2A−C`. Se admiten escalares enteros,
+   decimales con punto y fracciones, espacios y el signo menos Unicode; puede escribir `2A` o `2*A`.
+3. Pulse **Calcular expresión**. Primero se muestran los productos por escalar con sus elementos y después
+   las sumas o restas elemento a elemento, en el orden de la expresión, junto al resultado exacto.
+
+Así, cada expresión de los ejercicios **55–59 del banco final** se resuelve en un solo cálculo.
+El procedimiento y el resultado pueden copiarse en **LaTeX**, la tabla del resultado puede exportarse en
+**CSV** y la respuesta puede imprimirse o guardarse como **PDF**.
+
+Los mensajes identifican matrices usadas vacías, dimensiones incompatibles y errores de sintaxis.
+En **Expresión**, una matriz usada completamente vacía se considera no definida; las casillas sueltas vacías
+se toman como cero y se avisa de sus posiciones, también para C. Las matrices que no se usan pueden dejarse vacías.
+El campo no admite productos matriciales como `A*B` o `AB`: utilice el botón **Multiplicar** para obtenerlos.
+
+Se conservan los botones de suma, resta, producto por escalar, multiplicación de matrices y transpuesta,
+y **Usar resultado como A** permite seguir encadenando operaciones con fracciones exactas, conservando
+los valores de B, C y del escalar.
 
 Para matrices $`A, B \in \mathcal{M}_{m \times n}(ℝ)`$ y un escalar $`k \in ℝ`$:
 
